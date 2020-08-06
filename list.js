@@ -12,7 +12,10 @@ async function get() {
   ).text();
   console.log(title);
   console.log("now onto the links!");
-  const links = $("body > div.container > div.container-fluid > div > div > a");
+  const links = $("a[href*='electionresults']"); // this will only work with newer links
+  // const links = $("a[href*='/Results/MediaFile_Archive/Index?erselectionId']"); // this will only work with older links (but need to confirm)
+  const mapping = $("a[href*='/Results/MediaFileLayout/Index?erselectionId']"); // this should work across the board
+  // const links = $("body > div.container > div.container-fluid > div > div > a"); // old, using selector generated via Chrome
   const hrefs = [];
   Object.keys(links).forEach(link => {
     if (links[link].attribs && links[link].attribs.href) {
@@ -28,14 +31,6 @@ async function get() {
   console.log(linkText);
   // console.log(linkText.length);
   console.log(hrefs.length);
-
-  links.each((index, el) => {
-    console.log(index);
-    console.log($(this).attr("href"));
-    // console.log(this.attr("href"));
-    // console.log(el.attr("href"));
-    // console.log(this);
-  });
 }
 
 get();
