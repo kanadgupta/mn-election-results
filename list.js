@@ -27,7 +27,7 @@ async function get() {
   console.log("now onto the links to the fucked up CSVs!");
   const links = $(
     "body > div.container > div.container-fluid > div > div > a:not([href*='/Results/MediaFileLayout/Index?erselectionId'])"
-  ); // old, using selector generated via Chrome
+  ); // I *think* this should also work for most file formats
   const hrefs = [];
   Object.keys(links).forEach(link => {
     if (links[link].attribs && links[link].attribs.href) {
