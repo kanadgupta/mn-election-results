@@ -1,7 +1,11 @@
-const fetch = require("node-fetch");
+const csv = require('csv-parser');
+const fs = require('fs');
 
-function getResults() {
-  console.log('penis')
-}
-
-getResults();
+fs.createReadStream('data.csv')
+  .pipe(csv())
+  .on('data', (row) => {
+    console.log(row);
+  })
+  .on('end', () => {
+    console.log('CSV file successfully processed');
+  });

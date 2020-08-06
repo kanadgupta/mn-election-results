@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "express": "^4.17.1",
-    "bent": "^7.3.7",
-    "node-fetch": "^2.6.0"
+    "node-fetch": "^2.6.0",
+    "csv-parser": "^2.3.3"
   },
   "engines": {
     "node": "12.x"
