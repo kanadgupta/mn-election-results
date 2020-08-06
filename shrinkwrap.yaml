@@ -1,5 +1,6 @@
 dependencies:
   bent: 7.3.9
+  csv-parse: 4.11.1
   csv-parser: 2.3.3
   express: 4.17.1
   node-fetch: 2.6.0
@@ -80,6 +81,10 @@ packages:
       node: '>= 0.6'
     resolution:
       integrity: sha512-+Hp8fLp57wnUSt0tY0tHEXh4voZRDnoIrZPqlo3DPiI4y9lwg/jqx+1Om94/W6ZaPDOUbnjOt/99w66zk+l1Xg==
+  /csv-parse/4.11.1:
+    dev: false
+    resolution:
+      integrity: sha512-cH2BG5Gd0u4G8qVI/jGXJSP2+El7Vy91/ZD3ehKALAWids1aIKOPhZ1ZVJzUrs2zTn6aGumVPBlbHsI91kI83A==
   /csv-parser/2.3.3:
     dependencies:
       minimist: 1.2.5
@@ -470,6 +475,7 @@ shrinkwrapMinorVersion: 9
 shrinkwrapVersion: 3
 specifiers:
   bent: ^7.3.7
+  csv-parse: ^4.11.1
   csv-parser: ^2.3.3
   express: ^4.17.1
   node-fetch: ^2.6.0
