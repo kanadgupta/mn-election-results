@@ -3,8 +3,8 @@ const cheerio = require("cheerio");
 
 async function get() {
   const html = await bent("string")(
-    // "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=69"
-    "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=132"
+    // "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=69" // 2010 Nov. election
+    "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=132" // 2020 prez primary
   );
   const $ = cheerio.load(html);
   const title = $(
@@ -20,15 +20,22 @@ async function get() {
       hrefs.push(links[link].attribs.href);
     }
   });
-  const linkText = links
-    .text()
-    // .split("\r\n") // only done on older files, annoyingly enough. this is a jquery quirk where i just need a fucking iterable list of the a tag text
-    // .map(l => l.trim())
-    // .filter(l => l.length > 0);
+  const linkText = links.text();
+  // .split("\r\n") // only done on older files, annoyingly enough. this is a jquery quirk where i just need a fucking iterable list of the 'a' tag text
+  // .map(l => l.trim())
+  // .filter(l => l.length > 0);
 
   console.log(linkText);
   // console.log(linkText.length);
   console.log(hrefs.length);
+
+  links.each((index, el) => {
+    console.log(index);
+    console.log($(this).attr("href");
+    // console.log(this.attr("href"));
+    // console.log(el.attr("href"));
+    // console.log(this);
+  });
 }
 
 get();
