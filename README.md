@@ -29,7 +29,9 @@ Find out more [about Glitch](https://glitch.com/about).
 
 ( ᵔ ᴥ ᵔ )
 
-## TODO
+## Proposed Workflow
 
-- Come up with a standardized way to scrape these "Downloadable Text Results" pages
-- 
+- Come up with a standardized way to scrape [these "Downloadable Text Results" pages](https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=69) (in-progress in list.js)
+  - Scrape the title, and the links to the different txt files (and their respective text)
+  - Extract the file called "layout of the text pages" [(example)](https://electionresults.sos.state.mn.us/Results/MediaFileLayout/Index?erselectionId=69) and return the parsed header output along with the list of text files for the user to select
+  - Once user selects the file, use the "layout of the text.." to extrapolate headers, and transform their selection into a CSV for download

@@ -22,7 +22,7 @@ async function get() {
   });
   const linkText = links
     .text()
-    // .split("\r\n")
+    // .split("\r\n") // only done on older files, annoyingly enough. this is a jquery quirk where i just need a fucking iterable list of the a tag text
     // .map(l => l.trim())
     // .filter(l => l.length > 0);
 
