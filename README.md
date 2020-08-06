@@ -28,3 +28,8 @@ Click `Show` in the header to see your app live. Updates to your code will insta
 Find out more [about Glitch](https://glitch.com/about).
 
 ( ᵔ ᴥ ᵔ )
+
+## TODO
+
+- Come up with a standardized way to scrape these "Downloadable Text Results" pages
+- 

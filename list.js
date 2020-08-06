@@ -3,7 +3,8 @@ const cheerio = require("cheerio");
 
 async function get() {
   const html = await bent("string")(
-    "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=69"
+    // "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=69"
+    "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=132"
   );
   const $ = cheerio.load(html);
   const title = $(
@@ -12,13 +13,22 @@ async function get() {
   console.log(title);
   console.log("now onto the links!");
   const links = $("body > div.container > div.container-fluid > div > div > a");
-  // Object.keys(links).forEach(link => {
-  //   if (links[link].attribs && links[link].attribs.href) {
-  //     console.log(links[link].attribs.href);
-  //     console.log(links[link]);
-  //   }
-  // });
-  console.log(links);
+  const hrefs = [];
+  Object.keys(links).forEach(link => {
+    if (links[link].attribs && links[link].attribs.href) {
+      console.log(links[link].attribs.href);
+      hrefs.push(links[link].attribs.href);
+    }
+  });
+  const linkText = links
+    .text()
+    // .split("\r\n")
+    // .map(l => l.trim())
+    // .filter(l => l.length > 0);
+
+  console.log(linkText);
+  // console.log(linkText.length);
+  console.log(hrefs.length);
 }
 
 get();
