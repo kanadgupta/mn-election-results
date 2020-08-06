@@ -10,9 +10,14 @@ async function get() {
     "body > div.container > div.row.header-bg-color.font-white.boldFont > .col-xs-6:nth-child(1)"
   ).text();
   console.log(title);
-  const links = $(
-    "body > div.container > div.container-fluid > div > div > a"
-  ).css("color", "blue").text();
+  console.log("now onto the links!");
+  const links = $("body > div.container > div.container-fluid > div > div > a");
+  // Object.keys(links).forEach(link => {
+  //   if (links[link].attribs && links[link].attribs.href) {
+  //     console.log(links[link].attribs.href);
+  //     console.log(links[link]);
+  //   }
+  // });
   console.log(links);
 }
 
