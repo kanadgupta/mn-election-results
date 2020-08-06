@@ -11,25 +11,24 @@ async function get() {
     "body > div.container > div.row.header-bg-color.font-white.boldFont > .col-xs-6:nth-child(1)"
   ).text();
   console.log(title);
-  console.log("now onto the links!");
-  const links = $("a[href*='electionresults']"); // this will only work with newer links
-  // const links = $("a[href*='/Results/MediaFile_Archive/Index?erselectionId']"); // this will only work with older links (but need to confirm)
+  console.log();
+  console.log("now onto the mapping!");
   const mapping = $("a[href*='/Results/MediaFileLayout/Index?erselectionId']"); // this should work across the board
-  // const links = $("body > div.container > div.container-fluid > div > div > a"); // old, using selector generated via Chrome
+  console.log(mapping.attr("href"));
+  console.log();
+  console.log("now onto the links!");
+  const links = $(
+    "body > div.container > div.container-fluid > div > div > a:not([href*='/Results/MediaFileLayout/Index?erselectionId'])"
+  ); // old, using selector generated via Chrome
   const hrefs = [];
   Object.keys(links).forEach(link => {
     if (links[link].attribs && links[link].attribs.href) {
-      console.log(links[link].attribs.href);
+      console.log(links[link].children[0].data.trim()); // title
+      console.log(links[link].attribs.href); // URL
       hrefs.push(links[link].attribs.href);
     }
   });
-  const linkText = links.text();
-  // .split("\r\n") // only done on older files, annoyingly enough. this is a jquery quirk where i just need a fucking iterable list of the 'a' tag text
-  // .map(l => l.trim())
-  // .filter(l => l.length > 0);
 
-  console.log(linkText);
-  // console.log(linkText.length);
   console.log(hrefs.length);
 }
 
