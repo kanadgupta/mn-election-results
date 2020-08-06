@@ -3,13 +3,9 @@ const parse = require("csv-parse");
 const bent = require("bent");
 
 async function get() {
-  const getStream = await bent(
+  const stream = await bent(
     "https://electionresults.sos.state.mn.us/Results/MediaFile_Archive/Index?erselectionId=5&mediafileid=20"
   )();
-
-  // console.log(getStream.headers);
-
-  const results = [];
 
   const columns = [
     "State",
@@ -30,35 +26,16 @@ async function get() {
     "Total number of Votes for Office"
   ];
 
-  const out = getStream.pipe(
+  const out = stream.pipe(
     parse({
       columns,
       delimiter: ";"
     })
   );
 
-  let count = 0;
-
   for await (const record of out) {
     console.log(record);
-    // // Report current line
-    // process.stdout.write(`${count++} ${record.join(",")}\n`);
-    // // Fake asynchronous operation
-    // await new Promise(resolve => setTimeout(resolve, 100));
   }
-
-  // getStream
-  //   .pipe(
-  //     parser({
-  //       // https://www.npmjs.com/package/csv-parser#options
-  //       headers: false,
-  //       separator: ";"
-  //     })
-  //   )
-  //   .on("data", data => results.push(data))
-  //   .on("end", () => {
-  //     console.log(results);
-  //   });
 }
 
 get();
