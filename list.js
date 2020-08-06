@@ -31,7 +31,7 @@ async function get() {
 
   links.each((index, el) => {
     console.log(index);
-    console.log($(this).attr("href");
+    console.log($(this).attr("href"));
     // console.log(this.attr("href"));
     // console.log(el.attr("href"));
     // console.log(this);
