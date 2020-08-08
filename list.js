@@ -6,7 +6,7 @@ function isAbsolute(url) {
   return regex.test(url);
 }
 
-async function get() {
+async function getTextFileOptions() {
   const html = await bent("string")(
     "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=69" // 2010 Nov. election
     // "https://electionresults.sos.state.mn.us/Select/MediaFiles/Index?ersElectionId=132" // 2020 prez primary
@@ -41,4 +41,31 @@ async function get() {
   console.log(hrefs.length);
 }
 
-get();
+async function getElectionOptions() {
+  const html = await bent("string")(
+    "https://www.sos.state.mn.us/elections-voting/election-results"
+  );
+  const $ = cheerio.load(html);
+
+  console.log("now onto the links to the fucked up CSVs!");
+  const links = $(
+    "ul.landinglist-links > li > a"
+  );
+  const hrefs = [];
+  Object.keys(links).forEach(link => {
+    if (links[link].attribs && links[link].attribs.href) {
+      // console.log(links[link]);
+      console.log(links[link].children[0].data.trim()); // election name
+      console.log(links[link].next.data); // election date
+      console.log(links[link].attribs.href); // URL
+      console.log(links[link].attribs.title); // title
+      console.log();
+      hrefs.push(links[link].attribs.href);
+    }
+  });
+
+  console.log(hrefs.length);
+}
+
+// getTextFileOptions();
+getElectionOptions();
