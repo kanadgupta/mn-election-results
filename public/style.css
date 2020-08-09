@@ -91,9 +91,13 @@ summary {
 }
 
 summary {
-  color: #373fff;
   font-size: 1.5em;
   font-weight: bold;
+}
+
+summary > span {
+    color: #373fff;
+
 }
 
 #faq {
