@@ -35,7 +35,7 @@ app.get("/", async (req, res) => {
   }
 
   // TODO: generate an actual file name
-  res.set("Content-Disposition", `${download};`);
+  res.set("Content-Disposition", `${disposition};`);
   return res.json(output);
 });
 
