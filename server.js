@@ -5,6 +5,7 @@
 // but feel free to use whatever libraries or frameworks you'd like through `package.json`.
 const express = require("express");
 const app = express();
+const bodyParser = require("body-parser");
 
 // our default array of dreams
 const dreams = [
@@ -17,6 +18,12 @@ const dreams = [
 // https://expressjs.com/en/starter/static-files.html
 app.use(express.static("public"));
 
+// parse application/x-www-form-urlencoded
+app.use(bodyParser.urlencoded({ extended: false }));
+
+// parse application/json
+app.use(bodyParser.json());
+
 // https://expressjs.com/en/starter/basic-routing.html
 app.get("/", (request, response) => {
   response.sendFile(__dirname + "/views/index.html");
@@ -26,6 +33,11 @@ app.get("/", (request, response) => {
 app.get("/dreams", (request, response) => {
   // express helps us take JS objects and send them as JSON
   response.json(dreams);
+});
+
+app.post("/", (req, res) => {
+  console.log("req.body:", req.body);
+  res.sendStatus(200);
 });
 
 // listen for requests :)
