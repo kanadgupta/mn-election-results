@@ -11,7 +11,7 @@ body {
 }
 
 h1 {
-/*   font-style: italic; */
+  font-style: italic;
   color: #373fff;
   max-width: calc(100% - 5rem);
   line-height: 1.1;
@@ -55,3 +55,12 @@ footer {
   padding-top: 1.5em;
   border-top: 1px solid lightgrey;
 }
+
+a {
+  color: #373fff;
+}
+
+a:visited {
+  color: #373fff;
+}
+
