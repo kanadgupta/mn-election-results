@@ -56,10 +56,7 @@
   <body>
     <!-- include the Glitch button to show what the webpage is about and
           to make it easier for folks to view source and remix -->
-    <div
-      class="glitchButton"
-      style="position:fixed;top:2em;right:20px;"
-    ></div>
+    <div class="glitchButton" style="position:fixed;top:2em;right:20px;"></div>
     <script src="https://button.glitch.me/button.js"></script>
 
     <header>
@@ -84,7 +81,10 @@
 
       <form>
         <label title="URL for Election Results Text File">
-          Raw Election Results URL (<a href="https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt">what?</a>):
+          Raw Election Results URL (<a
+            href="https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt"
+            >what?</a
+          >):
           <input
             name="dream"
             type="text"
@@ -106,7 +106,7 @@
         </label> -->
         <button type="submit" id="submit-dream">View Election Data</button>
       </form>
-      
+
       <div class="result loading">
         <p>
           <b>Processing...</b>
@@ -151,7 +151,33 @@
           FAQ
         </h2>
         <p class="question">WTF is this?</p>
-        <p>So, the Minnesota Secretary of State posts raw election results. </p>
+        <p>
+          Basically, after each election, the Minnesota Secretary of State posts
+          raw election results data
+          <a
+            href="https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt"
+            target="_blank"
+            noreferrer
+            noopener
+            >like this</a
+          >. Over the years, I've had to do the same sort of data-mangling to
+          make this data usable. This tool (hopefully!) saves you the trouble of
+          pre-processing the data so you can do whatever analysis you need to.
+        </p>
+        <p class="question">
+          How do I find a link that will work with this tool?
+        </p>
+        <p>
+          It just takes a few easy steps! 
+          <ol>
+            <li>Go to the Minnesota Secretary of State's <a></a>Election Results page.</li>
+        </ol>
+        </p>
+        <p class="question">Will election actually save us?</p>
+        <p>
+         Nah.
+        </p>
+          
       </div>
 
       <!--       <p>The following features are currently supported:</p>
