@@ -36,8 +36,13 @@ app.get("/dreams", (request, response) => {
   response.json(dreams);
 });
 
-app.get("/csv", (req, res) => {
-  const output = csv(req.query.url);
+app.get("/csv", async (req, res) => {
+  let output;
+  try {
+    output = await csv(req.query.url);
+  } catch (e) {
+    res.sendStatus(400).send({ error: e.message })
+  }
   res.json(output);
 });
 

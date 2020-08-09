@@ -5,11 +5,12 @@ const bent = require("bent");
 module.exports = async url => {
   let stream;
   let out;
+  let output = [];
 
   try {
     stream = await bent(url)();
 
-    // TODO: add an option for people to override this?
+    // TODO: add an option for users to override this?
     const columns = [
       "State",
       "County ID",
@@ -35,14 +36,15 @@ module.exports = async url => {
         delimiter: ";"
       })
     );
+
+    for await (const record of out) {
+      output.push(record);
+    }
   } catch (e) {
+    // TODO: more granular error handling
     console.error(e);
-    return { error: e.message }
+    throw e;
   }
 
-  const output = [];
-  for await (const record of out) {
-    output.push(record);
-  }
   return output;
 };
