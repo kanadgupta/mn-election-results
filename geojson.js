@@ -1,5 +1,3 @@
-const parser = require("csv-parser");
-const parse = require("csv-parse");
 const bent = require("bent");
 
 async function get() {
