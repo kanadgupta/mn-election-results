@@ -94,7 +94,7 @@
             Download the results (with geographic electoral boundary data) as
             KML
           </li> -->
-          <li><a onclck="togglepivot()">View The Pivot Table</a> Below 👇🏽</li>
+          <li><a onclick="togglepivot()">View The Pivot Table</a> Below 👇🏽</li>
         </ul>
       </div>
 
@@ -110,92 +110,96 @@
       <div id="pivot-output" style="margin: 10px;"></div>
 
       <div id="faq">
-        <h2 onclck="togglefaq()">
-          <a>FAQ</a>
-        </h2>
-        <div id="faq-body">
-          <p class="question">WTF is this?</p>
-          <p>
-            Basically, after each election, the Minnesota Secretary of State
-            posts raw election results data
-            <a
-              href="https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt"
-              target="_blank"
-              noreferrer
-              noopener
-              >like this</a
-            >. Over the years, I've had to do the same sort of data-mangling to
-            make this data usable.
-          </p>
-          <p>
-            This tool (hopefully!) saves you the trouble of pre-processing the
-            data so you can do whatever analysis you need to.
-          </p>
-          <p class="question">What features does this have?</p>
-
-          <p>The following features are currently supported:</p>
-          <ul>
-            <li>Download election results as CSV or JSON (with API support)</li>
-            <!--           <li>
-            Exporting combined datasets with election results and electoral
-            boundary data as GeoJSON or KML (with API support)
-          </li> -->
-            <li>
-              Pivoting and visualizing raw election results (<a
-                href="https://pivottable.js.org/"
+        <details>
+          <summary>
+            <span>FAQ</span>
+          </summary>
+          <div id="faq-body">
+            <p class="question">WTF is this?</p>
+            <p>
+              Basically, after each election, the Minnesota Secretary of State
+              posts raw election results data
+              <a
+                href="https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt"
                 target="_blank"
                 noreferrer
                 noopener
-                >powered by PivotTable.js</a
-              >)
-            </li>
-          </ul>
-
-          <p class="question" id="link-help">
-            How do I find a link that will work with this tool?
-          </p>
-          <p>
-            It just takes a few easy steps!
-          </p>
-          <ol>
-            <li>
-              Go to the Minnesota Secretary of State's
-              <a
-                href="https://www.sos.state.mn.us/elections-voting/election-results"
-                noreferrer
-                noopener
-                >Election Results page</a
-              >
-              and select the election of your choice.
-            </li>
-            <li>
-              Depending on the election, you'll either one of the following:
-              <ul>
-                <li>
-                  A summary of the results with a link at the bottom to "see the
-                  Complete Election Results"
-                </li>
-                <li>
-                  A bunch of different options with results with a link at the
-                  bottom to "Downloadable Text Results"
-                </li>
-              </ul>
-            </li>
-            <p>
-              If you see the former, click that link and you should see the
-              latter. Then click that "Downloadable Text Results" link.
+                >like this</a
+              >. Over the years, I've had to do the same sort of data-mangling
+              to make this data usable.
             </p>
-            <li>
-              Select the election results of your choice (I'd recommend the ones
-              that are "by Precinct")
-            </li>
-            <li>
-              The URL for that text file is what you'll use in the above form!
-            </li>
-          </ol>
-          <p class="question">Will election actually save us?</p>
-          <p>lmao</p>
-        </div>
+            <p>
+              This tool (hopefully!) saves you the trouble of pre-processing the
+              data so you can do whatever analysis you need to.
+            </p>
+            <p class="question">What features does this have?</p>
+
+            <p>The following features are currently supported:</p>
+            <ul>
+              <li>
+                Download election results as CSV or JSON (with API support)
+              </li>
+              <!--           <li>
+            Exporting combined datasets with election results and electoral
+            boundary data as GeoJSON or KML (with API support)
+          </li> -->
+              <li>
+                Pivoting and visualizing raw election results (<a
+                  href="https://pivottable.js.org/"
+                  target="_blank"
+                  noreferrer
+                  noopener
+                  >powered by PivotTable.js</a
+                >)
+              </li>
+            </ul>
+
+            <p class="question" id="link-help">
+              How do I find a link that will work with this tool?
+            </p>
+            <p>
+              It just takes a few easy steps!
+            </p>
+            <ol>
+              <li>
+                Go to the Minnesota Secretary of State's
+                <a
+                  href="https://www.sos.state.mn.us/elections-voting/election-results"
+                  noreferrer
+                  noopener
+                  >Election Results page</a
+                >
+                and select the election of your choice.
+              </li>
+              <li>
+                Depending on the election, you'll either one of the following:
+                <ul>
+                  <li>
+                    A summary of the results with a link at the bottom to "see
+                    the Complete Election Results"
+                  </li>
+                  <li>
+                    A bunch of different options with results with a link at the
+                    bottom to "Downloadable Text Results"
+                  </li>
+                </ul>
+              </li>
+              <p>
+                If you see the former, click that link and you should see the
+                latter. Then click that "Downloadable Text Results" link.
+              </p>
+              <li>
+                Select the election results of your choice (I'd recommend the
+                ones that are "by Precinct")
+              </li>
+              <li>
+                The URL for that text file is what you'll use in the above form!
+              </li>
+            </ol>
+            <p class="question">Will election actually save us?</p>
+            <p>lmao</p>
+          </div>
+        </details>
       </div>
     </main>
 
