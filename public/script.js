@@ -13,9 +13,15 @@ $(function() {
 
     let newDream = dreamsForm.elements.dream.value;
 
-    fetch(`/csv?url=${newDream}`)
+    fetch(`/csv?url=${newDream}`, {
+      headers: {
+        Accept: "application/json"
+      }
+    })
       .then(response => {
-        if (response.status !== 200) throw response.json();
+        if (!response.ok) {
+          throw new Error("Invalid input");
+        }
         return response.json();
       }) // parse the JSON from the server
       .then(response =>
