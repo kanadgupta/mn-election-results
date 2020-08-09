@@ -18,6 +18,11 @@ $(function() {
     event.preventDefault();
 
     let newDream = dreamsForm.elements.dream.value;
+    
+    $("a.json.view").attr("href", `/?url=${encodeURIComponent(newDream)}&type=json`);
+    $("a.json.download").attr("href", `/?url=${encodeURIComponent(newDream)}&type=json&download=true`);
+    $("a.csv.view").attr("href", `/?url=${encodeURIComponent(newDream)}&type=csv`);
+    $("a.csv.download").attr("href", `/?url=${encodeURIComponent(newDream)}&type=csv&download=true`);
 
     $(".result.loading").css("display", "grid");
 

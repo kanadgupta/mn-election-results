@@ -49,7 +49,8 @@
       </h2>
 
       <p>
-        This is a tiny open-source utility for handling raw election results from
+        This is a tiny open-source utility for handling raw election results
+        from
         <a
           href="https://www.sos.state.mn.us/elections-voting/election-results"
           target="_blank"
@@ -60,7 +61,8 @@
       </p>
 
       <p>
-        To get started, enter a link to a raw election results file below. <a
+        To get started, enter a link to a raw election results file below.
+        <a
           href="https://electionresultsfiles.sos.state.mn.us/20200303/PNPCGDistrict.txt"
           target="_blank"
           noreferrer
@@ -94,8 +96,22 @@
         </p>
         <p>Now you can do one of the following:</p>
         <ul>
-          <li><a>View</a> or <a>download</a> the JSON results</li>
-          <li><a>View</a> or <a>download</a> the CSV results</li>
+          <li>
+            <a class="view json" target="_blank" noreferrer noopener>View</a> or
+            <a class="download json" target="_blank" noreferrer noopener
+              >download</a
+            >
+            the JSON results
+          </li>
+          <li>
+<!--    TODO: figure out CSV view          -->
+            <a class="view csv" target="_blank" noreferrer noopener>Download</a>
+<!--             or
+            <a class="download csv" target="_blank" noreferrer noopener
+              >download</a
+            > -->
+            the CSV results
+          </li>
           <!--           <li>
             Download the results (with geographic electoral boundary data) as
             GeoJSON
@@ -104,7 +120,12 @@
             Download the results (with geographic electoral boundary data) as
             KML
           </li> -->
-          <li><a onclick="togglepivot()">Click to view an interactive pivot table</a> below 👇🏽</li>
+          <li>
+            <a onclick="togglepivot()"
+              >Click to view an interactive pivot table</a
+            >
+            below 👇🏽
+          </li>
         </ul>
       </div>
 

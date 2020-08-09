@@ -29,22 +29,20 @@ app.get("/", async (req, res) => {
   if (download && download !== "false" && download !== "0")
     disposition = "download";
 
-  // let output;
-  // try {
-  //   output = await csv(url);
-  // } catch (e) {
-  //   return res.status(400).send({ error: e.message });
-  // }
-
-  // TODO: generate an actual file name
-  res.set("Content-Disposition", `${disposition};`);
-  const stream = await parsed(url, res);
-  // res.set("Content-Type", "application/json");
-  // json(stream, res);  // writes CSV to res
-  // res.set("Content-Type", "text/csv");
-//   TODO: look into why Julián Castro doesn't stringify properly
-  csv(stream, res); // writes CSV to res
-  // return res.json(output);
+  try {
+    // TODO: look into why Julián Castro doesn't stringify properly
+    const stream = await parsed(url, res);
+    if (type === "csv") {
+      res.set("Content-Type", "text/csv");
+      csv(stream, res); // writes CSV to res
+    } else {
+      res.set("Content-Disposition", `${disposition};`);
+      res.set("Content-Type", "application/json");
+      json(stream, res); // writes CSV to res
+    }
+  } catch (e) {
+    return res.status(400).send({ error: e.message });
+  }
 });
 
 // listen for requests :)
