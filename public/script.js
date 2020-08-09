@@ -14,6 +14,7 @@ $(function() {
     let newDream = dreamsForm.elements.dream.value;
 
     fetch(`/csv?url=${newDream}`, {
+      // method: "POST",
       headers: {
         Accept: "application/json"
       }

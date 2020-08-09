@@ -21,8 +21,9 @@ app.get("/csv", async (req, res) => {
   try {
     output = await csv(req.query.url);
   } catch (e) {
-    return res.status(400).send({ error: e.message })
+    return res.status(400).send({ error: e.message });
   }
+  res.set("Content-Disposition", "inline; filename=myfilename.json");
   return res.json(output);
 });
 
