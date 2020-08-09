@@ -3,19 +3,55 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A cool thing made with Glitch">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A cool thing made with Glitch" />
 
     <title>~elections won't save us~</title>
 
-    <link id="favicon" rel="icon" href="https://glitch.com/edit/favicon-app.ico" type="image/x-icon">
+    <link
+      id="favicon"
+      rel="icon"
+      href="https://glitch.com/edit/favicon-app.ico"
+      type="image/x-icon"
+    />
     <!-- import the webpage's stylesheet -->
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css" />
 
     <!-- import the webpage's client-side javascript file -->
     <script src="/script.js" defer></script>
+
+    <!-- external libs from cdnjs -->
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.2/jquery.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/4.1.2/papaparse.min.js"
+    ></script>
+    <script src="https://cdn.plot.ly/plotly-basic-latest.min.js"></script>
+    <style id="plotly.js-style-global"></style>
+
+    <!-- PivotTable.js libs from ../dist -->
+    <link rel="stylesheet" type="text/css" href="../dist/pivot.css" />
+    <script type="text/javascript" src="../dist/pivot.js"></script>
+    <script type="text/javascript" src="../dist/d3_renderers.js"></script>
+    <script type="text/javascript" src="../dist/plotly_renderers.js"></script>
+    <script type="text/javascript" src="../dist/export_renderers.js"></script>
   </head>
   <body>
     <header>
@@ -30,16 +66,18 @@
       <form action="/csv">
         <label>
           Election Results File Link
-          <input name="dream" type="text" maxlength="100" required placeholder="https://electionresultsfiles.sos.state.mn.us/xxx">
+          <input
+            name="dream"
+            type="text"
+            maxlength="100"
+            required
+            placeholder="https://electionresultsfiles.sos.state.mn.us/xxx"
+          />
         </label>
         <button type="submit" id="submit-dream">Add Dream</button>
       </form>
 
-      <section class="dreams">
-        <ul id="dreams">
-          <em>loading dreams&hellip;</em>
-        </ul>
-      </section>
+      <div id="output" style="margin: 10px;"></div>
     </main>
 
     <footer>Made with <a href="https://glitch.com">Glitch</a>!</footer>
