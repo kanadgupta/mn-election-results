@@ -5,7 +5,8 @@
 // but feel free to use whatever libraries or frameworks you'd like through `package.json`.
 const express = require("express");
 const app = express();
-const csv = require("./lib/parse");
+// const csv = require("./lib/parse");
+const csv = require("./lib/parse-alt");
 
 // make all the files in 'public' available
 // https://expressjs.com/en/starter/static-files.html
@@ -13,7 +14,7 @@ app.use(express.static("public"));
 
 const contentTypes = {
   csv: "text/csv",
-  json: "application/json",
+  json: "application/json"
 };
 
 // https://expressjs.com/en/starter/basic-routing.html
@@ -25,17 +26,19 @@ app.get("/", async (req, res) => {
   let disposition = "inline";
   if (download && download !== "false" && download !== "0")
     disposition = "download";
-  
-  let output;
-  try {
-    output = await csv(url);
-  } catch (e) {
-    return res.status(400).send({ error: e.message });
-  }
+
+  // let output;
+  // try {
+  //   output = await csv(url);
+  // } catch (e) {
+  //   return res.status(400).send({ error: e.message });
+  // }
 
   // TODO: generate an actual file name
   res.set("Content-Disposition", `${disposition};`);
-  return res.json(output);
+  res.set("Content-Type", "application/json");
+  csv(url, res);
+  // return res.json(output);
 });
 
 // listen for requests :)
