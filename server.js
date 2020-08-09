@@ -35,8 +35,8 @@ app.get("/dreams", (request, response) => {
   response.json(dreams);
 });
 
-app.post("/", (req, res) => {
-  console.log("req.body:", req.body);
+app.get("/csv", (req, res) => {
+  console.log("req.query:", req.query);
   res.sendStatus(200);
 });
 
