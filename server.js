@@ -6,6 +6,7 @@
 const express = require("express");
 const app = express();
 const bodyParser = require("body-parser");
+const csv = require("./build-csv");
 
 // our default array of dreams
 const dreams = [
@@ -36,8 +37,8 @@ app.get("/dreams", (request, response) => {
 });
 
 app.get("/csv", (req, res) => {
-  console.log("req.query:", req.query);
-  res.sendStatus(200);
+  const output = csv(req.query.url);
+  res.json(output);
 });
 
 // listen for requests :)

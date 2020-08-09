@@ -26,13 +26,12 @@ fetch("/dreams")
 
     // listen for the form to be submitted and add a new dream when it is
     dreamsForm.addEventListener("submit", event => {
-      console.log(event);
       // stop our form submission from refreshing the page
       event.preventDefault();
 
       let newDream = dreamsForm.elements.dream.value;
 
-      fetch("/csv")
+      fetch(`/csv?url=${newDream}`)
         .then(response => response.json()) // parse the JSON from the server
         .then(response => console.log(response));
 
