@@ -12,6 +12,8 @@ $(function() {
     event.preventDefault();
 
     let newDream = dreamsForm.elements.dream.value;
+    
+    $(".result.loading").css("display", "grid");
 
     fetch(`/csv?url=${encodeURIComponent(newDream)}`, {
       headers: {

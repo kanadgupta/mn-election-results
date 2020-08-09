@@ -35,6 +35,10 @@ form {
   max-width: 40ch;
 }
 
+.result.loading {
+    background-color: #fff81bbf;
+}
+
 .result.success {
     background-color: #a2f5b4;
 }
