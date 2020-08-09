@@ -12,7 +12,7 @@ const csv = require("./lib/parse");
 app.use(express.static("public"));
 
 const contentTypes = {
-  csv: "",
+  csv: "text/csv",
   json: "",
   kml: "application/vnd.google-earth.kml+xml"
 };
@@ -22,18 +22,20 @@ app.get("/", async (req, res) => {
   if (Object.keys(req.query).length === 0)
     return res.sendFile(__dirname + "/views/index.html");
 
-  let output;
   const { download, type, url } = req.query;
   let disposition = "inline";
   if (download && download !== "false" && download !== "0")
     disposition = "download";
+  
+  let output;
   try {
     output = await csv(url);
   } catch (e) {
     return res.status(400).send({ error: e.message });
   }
+
   // TODO: generate an actual file name
-  res.set("Content-Disposition", `${download}; filename=myfilename.json`);
+  res.set("Content-Disposition", `${download};`);
   return res.json(output);
 });
 
