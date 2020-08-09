@@ -74,12 +74,15 @@
             placeholder="Your Link Here"
           />
         </label>
-        <label for="outtype">Choose a car:</label>
-        <select id="outtype" name="type">
-          <option value="volvo">Volvo</option>
-          <option value="saab">Saab</option>
-          <option value="fiat">Fiat</option>
-          <option value="audi">Audi</option>
+        <label for="action-type">Choose an action:</label>
+        <select id="action-type" name="action-type">
+          <option value="pivot">View Pivot Table</option>
+          <option value="csv">Download (CSV)</option>
+          <option value="json">Download (JSON)</option>
+          <option value="csv-ext">Download (CSV Extended)</option>
+          <option value="json-ext">Download (JSON Extended)</option>
+          <option value="kml">Download (KML)</option>
+          <option value="geojson">Download (GeoJSON)</option>
         </select>
         <button type="submit" id="submit-dream">Add Dream</button>
       </form>
