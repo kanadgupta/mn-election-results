@@ -12,11 +12,9 @@ const csv = require("./lib/parse");
 app.use(express.static("public"));
 
 // https://expressjs.com/en/starter/basic-routing.html
-app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/views/index.html");
-});
-
-app.get("/csv", async (req, res) => {
+app.get("/", async (req, res) => {
+  if (Object.keys(req.query).length === 0) return res.sendFile(__dirname + "/views/index.html");
+  
   let output;
   try {
     output = await csv(req.query.url);

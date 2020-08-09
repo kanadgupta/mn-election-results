@@ -23,35 +23,20 @@
     <script src="/script.js" defer></script>
 
     <!-- external libs from cdnjs -->
-    <script
-      type="text/javascript"
-      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.2/jquery.min.js"
-    ></script>
-    <script
-      type="text/javascript"
-      src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"
-    ></script>
-    <script
-      type="text/javascript"
-      src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"
-    ></script>
-    <script
-      type="text/javascript"
-      src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"
-    ></script>
-    <script
-      type="text/javascript"
-      src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/4.1.2/papaparse.min.js"
-    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/4.1.2/papaparse.min.js"></script>
     <script src="https://cdn.plot.ly/plotly-basic-latest.min.js"></script>
     <style id="plotly.js-style-global"></style>
 
     <!-- PivotTable.js libs from ../dist -->
     <link rel="stylesheet" type="text/css" href="../dist/pivot.css" />
-    <script type="text/javascript" src="../dist/pivot.js"></script>
-    <script type="text/javascript" src="../dist/d3_renderers.js"></script>
-    <script type="text/javascript" src="../dist/plotly_renderers.js"></script>
-    <script type="text/javascript" src="../dist/export_renderers.js"></script>
+    <script src="../dist/pivot.js"></script>
+    <script src="../dist/d3_renderers.js"></script>
+    <script src="../dist/plotly_renderers.js"></script>
+    <script src="../dist/export_renderers.js"></script>
   </head>
   <body>
     <!-- include the Glitch button to show what the webpage is about and
@@ -81,10 +66,7 @@
 
       <form>
         <label title="URL for Election Results Text File">
-          Raw Election Results URL (<a
-            href="https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt"
-            >what?</a
-          >):
+          Raw Election Results URL (<a href="#link-help">what?</a>):
           <input
             name="dream"
             type="text"
@@ -92,18 +74,6 @@
             placeholder="Your URL Here"
           />
         </label>
-        <!--         <label
-          >Choose an action:
-          <select id="action-type" name="action-type">
-            <option value="pivot">View Pivot Table</option>
-            <option value="csv">Download (CSV)</option>
-            <option value="json">Download (JSON)</option>
-            <option value="csv-ext">Download (CSV Extended)</option>
-            <option value="json-ext">Download (JSON Extended)</option>
-            <option value="kml">Download (KML)</option>
-            <option value="geojson">Download (GeoJSON)</option>
-          </select>
-        </label> -->
         <button type="submit" id="submit-dream">View Election Data</button>
       </form>
 
@@ -161,53 +131,71 @@
             noopener
             >like this</a
           >. Over the years, I've had to do the same sort of data-mangling to
-          make this data usable. This tool (hopefully!) saves you the trouble of
-          pre-processing the data so you can do whatever analysis you need to.
+          make this data usable.
         </p>
-        <p class="question">
+        <p>
+          This tool (hopefully!) saves you the trouble of pre-processing the
+          data so you can do whatever analysis you need to.
+        </p>
+        <p class="question">What features does this have?</p>
+
+        <p>The following features are currently supported:</p>
+        <ul>
+          <li>Download election results as CSV or JSON (with API support)</li>
+          <li>
+            Exporting combined datasets with election results and electoral
+            boundary data as GeoJSON or KML (with API support)
+          </li>
+          <li>
+            Pivoting and visualizing raw election results (<a
+              href="https://pivottable.js.org/"
+              target="_blank"
+              noreferrer
+              noopener
+              >powered by PivotTable.js</a
+            >)
+          </li>
+        </ul>
+
+        <p class="question" id="link-help">
           How do I find a link that will work with this tool?
         </p>
         <p>
-          It just takes a few easy steps! 
-          <ol>
-            <li>Go to the Minnesota Secretary of State's <a>Election Results page</a> and select the election of your choice.</li>
-            <li>Depending on the election, you'll either one of the following:
-              <ul>
-                <li>A summary of the results with a link at the bottom to "see the Complete Election Results"
-                </li>
-                <li>A bunch of different options with results with a link at the bottom to "Downloadable Text Results"
-                </li>
-              </ul>
-            </li>
-            <p>
-              If you see the former, click that link and you should see the latter. Then click that "Downloadable Text Results" link.
-            </p>
-                    <li> Select the election results of your choice (I'd recommend the ones that are "by Precinct")</li>
-
-        </ol>
+          It just takes a few easy steps!
         </p>
+        <ol>
+          <li>
+            Go to the Minnesota Secretary of State's
+            <a>Election Results page</a> and select the election of your choice.
+          </li>
+          <li>
+            Depending on the election, you'll either one of the following:
+            <ul>
+              <li>
+                A summary of the results with a link at the bottom to "see the
+                Complete Election Results"
+              </li>
+              <li>
+                A bunch of different options with results with a link at the
+                bottom to "Downloadable Text Results"
+              </li>
+            </ul>
+          </li>
+          <p>
+            If you see the former, click that link and you should see the
+            latter. Then click that "Downloadable Text Results" link.
+          </p>
+          <li>
+            Select the election results of your choice (I'd recommend the ones
+            that are "by Precinct")
+          </li>
+          <li>
+            The URL for that text file is what you'll use in the above form!
+          </li>
+        </ol>
         <p class="question">Will election actually save us?</p>
-        <p>lmao nah</p>
-          
+        <p>lmao</p>
       </div>
-
-      <!--       <p>The following features are currently supported:</p>
-      <ul>
-        <li>Download election results as CSV or JSON</li>
-        <li>
-          Exporting combined datasets with election results and electoral
-          boundary data as GeoJSON or KML
-        </li>
-        <li>
-          Pivoting and visualizing raw election results (<a
-            href="https://pivottable.js.org/"
-            target="_blank"
-            noreferrer
-            noopener
-            >powered by PivotTable.js</a
-          >)
-        </li>
-      </ul> -->
     </main>
 
     <footer>
