@@ -5,6 +5,12 @@
 const dreamsList = document.getElementById("dreams");
 const dreamsForm = document.querySelector("form");
 
+const toggleFAQ = function() {
+  const newVisibility =
+    $("#faq-body").css("display") === "block" ? "none" : "block";
+  $("#faq-body").css("display", newVisibility)
+};
+
 $(function() {
   // listen for the form to be submitted and add a new dream when it is
   dreamsForm.addEventListener("submit", event => {
@@ -12,7 +18,7 @@ $(function() {
     event.preventDefault();
 
     let newDream = dreamsForm.elements.dream.value;
-    
+
     $(".result.loading").css("display", "grid");
 
     fetch(`/?url=${encodeURIComponent(newDream)}`, {
@@ -39,14 +45,14 @@ $(function() {
     dreamsForm.elements.dream.focus();
   });
 
-  var renderers = $.extend(
+  const renderers = $.extend(
     $.pivotUtilities.renderers,
     $.pivotUtilities.plotly_renderers,
     $.pivotUtilities.d3_renderers,
     $.pivotUtilities.export_renderers
   );
 
-  var dragging = function(evt) {
+  const dragging = function(evt) {
     evt.stopPropagation();
     evt.preventDefault();
     evt.originalEvent.dataTransfer.dropEffect = "copy";
@@ -55,7 +61,7 @@ $(function() {
       .addClass("greyborder");
   };
 
-  var endDrag = function(evt) {
+  const endDrag = function(evt) {
     evt.stopPropagation();
     evt.preventDefault();
     evt.originalEvent.dataTransfer.dropEffect = "copy";

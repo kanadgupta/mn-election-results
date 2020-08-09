@@ -95,6 +95,14 @@ a:visited {
   margin-top: 50px;
 }
 
+#faq > h2 {
+  pointer-events: cursor;
+}
+
+#faq #faq-body {
+  display: none;
+}
+
 #faq p.question {
   font-weight: bold;
   color: #373fff;
