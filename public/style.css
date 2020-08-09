@@ -36,18 +36,19 @@ form {
 }
 
 .result.loading {
-    background-color: #fff81bbf;
+  background-color: #fff81bbf;
 }
 
 .result.success {
-    background-color: #a2f5b4;
+  background-color: #a2f5b4;
 }
 
 .result.error {
-    background-color: #f5b5b5;
+  background-color: #f5b5b5;
 }
 
-.result > p, .result > ul {
+.result > p,
+.result > ul {
   margin: 0;
 }
 
@@ -87,5 +88,14 @@ a {
 }
 
 a:visited {
+  color: #373fff;
+}
+
+#faq {
+  margin-top: 50px;
+}
+
+#faq p.question {
+  font-weight: bold;
   color: #373fff;
 }

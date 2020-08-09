@@ -22,9 +22,11 @@ $(function() {
     })
       .then(response => {
         if (!response.ok) {
+          $(".result").css("display", "none");
           $(".result.error").css("display", "grid");
           throw new Error("Invalid input");
         }
+        $(".result").css("display", "none");
         $(".result.success").css("display", "grid");
         return response.json();
       }) // parse the JSON from the server
@@ -33,7 +35,6 @@ $(function() {
       );
 
     // reset form
-    $(".result").css("display", "none");
     dreamsForm.reset();
     dreamsForm.elements.dream.focus();
   });
