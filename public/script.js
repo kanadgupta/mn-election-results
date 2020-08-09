@@ -14,7 +14,6 @@ $(function() {
     let newDream = dreamsForm.elements.dream.value;
 
     fetch(`/csv?url=${newDream}`, {
-      // method: "POST",
       headers: {
         Accept: "application/json"
       }
@@ -26,7 +25,7 @@ $(function() {
         return response.json();
       }) // parse the JSON from the server
       .then(response =>
-        $("#output").pivotUI(response, { renderers: renderers }, true)
+        $("#pivot-output").pivotUI(response, { renderers: renderers }, true)
       );
 
     // reset form

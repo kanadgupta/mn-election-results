@@ -56,7 +56,10 @@
   <body>
     <!-- include the Glitch button to show what the webpage is about and
           to make it easier for folks to view source and remix -->
-    <div class="glitchButton" style="position:fixed;top:2em;right:20px;z-index:5;"></div>
+    <div
+      class="glitchButton"
+      style="position:fixed;top:2em;right:20px;z-index:5;"
+    ></div>
     <script src="https://button.glitch.me/button.js"></script>
 
     <header>
@@ -64,14 +67,34 @@
     </header>
 
     <main>
-      <h2>Now anyone can be a Twitter elections data thought leader. 🌻</h2>
+      <h2>Now anyone can be an elections data thought leader on Twitter 🌻</h2>
 
-      <p>A tiny open-source form and API for handling <a href="https://www.sos.state.mn.us/elections-voting/election-results" target="_blank" noreferrer noopener>raw election results from the Minnesota Secretary of State.</a></p>
-      <p>The following functionality is currently supported:</p>
+      <p>
+        A tiny open-source form and API for handling
+        <a
+          href="https://www.sos.state.mn.us/elections-voting/election-results"
+          target="_blank"
+          noreferrer
+          noopener
+          >raw election results from the Minnesota Secretary of State.</a
+        >
+      </p>
+      <p>The following features are currently supported:</p>
       <ul>
-        <li>Exporting election results to CSV or JSON</li>
-        <li></li>
-        <li>Pivoting and visualizing raw election results (<a href="https://pivottable.js.org/" target="_blank" noreferrer noopener>powered by PivotTable.js</a>)</li>
+        <li>Download election results as CSV or JSON</li>
+        <li>
+          Exporting combined datasets with election results and electoral
+          boundary data as GeoJSON or KML
+        </li>
+        <li>
+          Pivoting and visualizing raw election results (<a
+            href="https://pivottable.js.org/"
+            target="_blank"
+            noreferrer
+            noopener
+            >powered by PivotTable.js</a
+          >)
+        </li>
       </ul>
 
       <form>
@@ -85,22 +108,27 @@
             placeholder="Your Link Here"
           />
         </label>
-        <label for="action-type">Choose an action:</label>
-        <select id="action-type" name="action-type">
-          <option value="pivot">View Pivot Table</option>
-          <option value="csv">Download (CSV)</option>
-          <option value="json">Download (JSON)</option>
-          <option value="csv-ext">Download (CSV Extended)</option>
-          <option value="json-ext">Download (JSON Extended)</option>
-          <option value="kml">Download (KML)</option>
-          <option value="geojson">Download (GeoJSON)</option>
-        </select>
-        <button type="submit" id="submit-dream">Add Dream</button>
+        <label
+          >Choose an action:
+          <select id="action-type" name="action-type">
+            <option value="pivot">View Pivot Table</option>
+            <option value="csv">Download (CSV)</option>
+            <option value="json">Download (JSON)</option>
+            <option value="csv-ext">Download (CSV Extended)</option>
+            <option value="json-ext">Download (JSON Extended)</option>
+            <option value="kml">Download (KML)</option>
+            <option value="geojson">Download (GeoJSON)</option>
+          </select>
+        </label>
+        <button type="submit" id="submit-dream">View Election Data</button>
       </form>
 
-      <div id="output" style="margin: 10px;"></div>
+      <div id="pivot-output" style="margin: 10px;"></div>
     </main>
 
-    <footer>Made with <a href="https://glitch.com">Glitch</a>!</footer>
+    <footer>
+      Made by <a href="https://twitter.com/kanadgupta">Kanad Gupta</a> with
+      <a href="https://glitch.com">Glitch</a>!
+    </footer>
   </body>
 </html>
