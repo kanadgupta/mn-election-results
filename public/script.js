@@ -13,7 +13,7 @@ $(function() {
 
     let newDream = dreamsForm.elements.dream.value;
 
-    fetch(`/csv?url=${newDream}`, {
+    fetch(`/csv?url=${encodeURIComponent(newDream)}`, {
       headers: {
         Accept: "application/json"
       }

@@ -67,7 +67,9 @@
     </header>
 
     <main>
-      <h2>Now anyone can be an elections data thought leader on Twitter 🌻</h2>
+      <h2>
+        Now anyone can be an election results data thought leader on Twitter 🌻
+      </h2>
 
       <p>
         A tiny open-source form and API for handling
@@ -79,6 +81,38 @@
           >raw election results from the Minnesota Secretary of State.</a
         >
       </p>
+
+      <form>
+        <label title="URL for Election Results Text File">
+          Election Results File Link
+          <input
+            name="dream"
+            type="text"
+            required
+            placeholder="Your Link Here"
+          />
+        </label>
+        <!--         <label
+          >Choose an action:
+          <select id="action-type" name="action-type">
+            <option value="pivot">View Pivot Table</option>
+            <option value="csv">Download (CSV)</option>
+            <option value="json">Download (JSON)</option>
+            <option value="csv-ext">Download (CSV Extended)</option>
+            <option value="json-ext">Download (JSON Extended)</option>
+            <option value="kml">Download (KML)</option>
+            <option value="geojson">Download (GeoJSON)</option>
+          </select>
+        </label> -->
+        <button type="submit" id="submit-dream">View Election Data</button>
+      </form>
+      
+      <div>
+        <p>
+          URL validated!
+        </p>
+      </div>
+
       <p>The following features are currently supported:</p>
       <ul>
         <li>Download election results as CSV or JSON</li>
@@ -96,32 +130,6 @@
           >)
         </li>
       </ul>
-
-      <form>
-        <label title="URL for Election Results Text File">
-          Election Results File Link
-          <input
-            name="dream"
-            type="text"
-            maxlength="100"
-            required
-            placeholder="Your Link Here"
-          />
-        </label>
-        <label
-          >Choose an action:
-          <select id="action-type" name="action-type">
-            <option value="pivot">View Pivot Table</option>
-            <option value="csv">Download (CSV)</option>
-            <option value="json">Download (JSON)</option>
-            <option value="csv-ext">Download (CSV Extended)</option>
-            <option value="json-ext">Download (JSON Extended)</option>
-            <option value="kml">Download (KML)</option>
-            <option value="geojson">Download (GeoJSON)</option>
-          </select>
-        </label>
-        <button type="submit" id="submit-dream">View Election Data</button>
-      </form>
 
       <div id="pivot-output" style="margin: 10px;"></div>
     </main>
