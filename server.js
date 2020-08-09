@@ -6,7 +6,9 @@
 const express = require("express");
 const app = express();
 // const csv = require("./lib/parse");
-const csv = require("./lib/parse-alt");
+const parsed = require("./lib/parse-alt");
+const json = require("./lib/write/json");
+const csv = require("./lib/write/csv");
 
 // make all the files in 'public' available
 // https://expressjs.com/en/starter/static-files.html
@@ -36,8 +38,12 @@ app.get("/", async (req, res) => {
 
   // TODO: generate an actual file name
   res.set("Content-Disposition", `${disposition};`);
-  res.set("Content-Type", "application/json");
-  csv(url, res);
+  const stream = await parsed(url, res);
+  // res.set("Content-Type", "application/json");
+  // json(stream, res);  // writes CSV to res
+  // res.set("Content-Type", "text/csv");
+//   TODO: look into why Julián Castro doesn't stringify properly
+  csv(stream, res); // writes CSV to res
   // return res.json(output);
 });
 

@@ -13,7 +13,8 @@
     "bent": "^7.3.7",
     "content-type": "^1.0.4",
     "csv-parse": "^4.11.1",
-    "express": "^4.17.1"
+    "express": "^4.17.1",
+    "csv-stringify": "^5.5.1"
   },
   "engines": {
     "node": "12.x"
