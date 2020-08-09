@@ -20,8 +20,10 @@ $(function() {
     })
       .then(response => {
         if (!response.ok) {
+          $(".result.error").css("display", "grid");
           throw new Error("Invalid input");
         }
+        $(".result.success").css("display", "grid");
         return response.json();
       }) // parse the JSON from the server
       .then(response =>
@@ -29,6 +31,7 @@ $(function() {
       );
 
     // reset form
+    $(".result").css("display", "none");
     dreamsForm.reset();
     dreamsForm.elements.dream.focus();
   });

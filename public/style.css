@@ -28,7 +28,7 @@ form {
 
 .result {
   border-radius: 5px;
-  display: grid;
+  display: none;
   grid-gap: 1em;
   padding: 1em;
   margin-top: 16px;
@@ -44,7 +44,7 @@ form {
 }
 
 .result > p, .result > ul {
-  margin-top: 0px;
+  margin: 0;
 }
 
 input,
