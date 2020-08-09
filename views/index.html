@@ -86,7 +86,7 @@
         <ul>
           <li>Download the JSON results</li>
           <li>Download the CSV results</li>
-<!--           <li>
+          <!--           <li>
             Download the results (with geographic electoral boundary data) as
             GeoJSON
           </li>
@@ -94,9 +94,7 @@
             Download the results (with geographic electoral boundary data) as
             KML
           </li> -->
-          <li>
-            View In Pivot Table Below 👇🏽
-          </li>
+          <li><a onclck="togglepivot()">View The Pivot Table</a> Below 👇🏽</li>
         </ul>
       </div>
 
@@ -112,8 +110,8 @@
       <div id="pivot-output" style="margin: 10px;"></div>
 
       <div id="faq">
-        <h2 onClick="toggleFAQ()">
-          FAQ
+        <h2 onclck="togglefaq()">
+          <a>FAQ</a>
         </h2>
         <div id="faq-body">
           <p class="question">WTF is this?</p>

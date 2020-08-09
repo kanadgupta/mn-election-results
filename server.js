@@ -13,8 +13,7 @@ app.use(express.static("public"));
 
 const contentTypes = {
   csv: "text/csv",
-  json: "",
-  kml: "application/vnd.google-earth.kml+xml"
+  json: "application/json",
 };
 
 // https://expressjs.com/en/starter/basic-routing.html

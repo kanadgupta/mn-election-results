@@ -5,10 +5,16 @@
 const dreamsList = document.getElementById("dreams");
 const dreamsForm = document.querySelector("form");
 
-const toggleFAQ = function() {
+const togglefaq = function() {
   const newVisibility =
     $("#faq-body").css("display") === "block" ? "none" : "block";
   $("#faq-body").css("display", newVisibility)
+};
+
+const togglepivot = function() {
+  const newVisibility =
+    $("#pivot-output").css("display") === "block" ? "none" : "block";
+  $("#pivot-output").css("display", newVisibility)
 };
 
 $(function() {
