@@ -15,7 +15,7 @@ $(function() {
     
     $(".result.loading").css("display", "grid");
 
-    fetch(`/csv?url=${encodeURIComponent(newDream)}`, {
+    fetch(`/?url=${encodeURIComponent(newDream)}`, {
       headers: {
         Accept: "application/json"
       }

@@ -11,17 +11,29 @@ const csv = require("./lib/parse");
 // https://expressjs.com/en/starter/static-files.html
 app.use(express.static("public"));
 
+const contentTypes = {
+  csv: "",
+  json: "",
+  kml: "application/vnd.google-earth.kml+xml"
+};
+
 // https://expressjs.com/en/starter/basic-routing.html
 app.get("/", async (req, res) => {
-  if (Object.keys(req.query).length === 0) return res.sendFile(__dirname + "/views/index.html");
-  
+  if (Object.keys(req.query).length === 0)
+    return res.sendFile(__dirname + "/views/index.html");
+
   let output;
+  const { download, type, url } = req.query;
+  let disposition = "inline";
+  if (download && download !== "false" && download !== "0")
+    disposition = "download";
   try {
-    output = await csv(req.query.url);
+    output = await csv(url);
   } catch (e) {
     return res.status(400).send({ error: e.message });
   }
-  res.set("Content-Disposition", "inline; filename=myfilename.json");
+  // TODO: generate an actual file name
+  res.set("Content-Disposition", `${download}; filename=myfilename.json`);
   return res.json(output);
 });
 
