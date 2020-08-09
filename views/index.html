@@ -106,14 +106,36 @@
         </label> -->
         <button type="submit" id="submit-dream">View Election Data</button>
       </form>
-      
-      <div>
+
+      <div class="result success">
         <p>
-          URL validated!
+          <b>Your link works! 🎉</b>
+        </p>
+        <p>Now you can do one of the following:</p>
+        <ul>
+          <li>Download as CSV</li>
+          <li>Download as JSON</li>
+          <li>
+            Download (with geographic electoral boundary data) as GeoJSON
+          </li>
+          <li>
+            Download (with geographic electoral boundary data) as KML
+          </li>
+          <li>
+            View In Pivot Table Below 👇🏽
+          </li>
+        </ul>
+      </div>
+
+      <div class="result error">
+        <p>
+          <b>Oops! Unable to validate that link.</b>
         </p>
       </div>
 
-      <p>The following features are currently supported:</p>
+      <div id="pivot-output" style="margin: 10px;"></div>
+
+      <!--       <p>The following features are currently supported:</p>
       <ul>
         <li>Download election results as CSV or JSON</li>
         <li>
@@ -129,9 +151,7 @@
             >powered by PivotTable.js</a
           >)
         </li>
-      </ul>
-
-      <div id="pivot-output" style="margin: 10px;"></div>
+      </ul> -->
     </main>
 
     <footer>

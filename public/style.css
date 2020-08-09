@@ -26,7 +26,29 @@ form {
   max-width: 40ch;
 }
 
-input, select {
+.result {
+  border-radius: 5px;
+  display: grid;
+  grid-gap: 1em;
+  padding: 1em;
+  margin-top: 16px;
+  max-width: 40ch;
+}
+
+.result.success {
+    background-color: #a2f5b4;
+}
+
+.result.error {
+    background-color: #f5b5b5;
+}
+
+.result > p, .result > ul {
+  margin-top: 0px;
+}
+
+input,
+select {
   border: 1px solid silver;
   display: block;
   font-size: 16px;
@@ -63,4 +85,3 @@ a {
 a:visited {
   color: #373fff;
 }
-
