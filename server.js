@@ -31,7 +31,10 @@ app.get("/", async (req, res) => {
   try {
     // TODO: look into why characters like the á in Julián Castro don't stringify properly
     const stream = await parsed(url, res);
-    console.log("stream object returned");
+
+    console.log("stream object:", stream);
+
+    if (stream === undefined) throw new Error("Unable to parse");
 
     if (type === "csv") {
       // res.set("Content-Disposition", `${disposition}; filename="election-results.csv"`);
