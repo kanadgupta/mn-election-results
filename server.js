@@ -33,7 +33,8 @@ app.get("/", async (req, res) => {
     // TODO: look into why Julián Castro doesn't stringify properly
     const stream = await parsed(url, res);
     if (type === "csv") {
-      res.set("Content-Type", "text/csv");
+      if (disposition === "download") res.set("Content-Type", "text/csv");
+      else res.set("Content-Type", "text/csv");
       return csv(stream, res); // writes CSV to res
     } else {
       res.set("Content-Disposition", `${disposition};`);
