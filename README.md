@@ -1,6 +1,6 @@
-# mn-election-results
+# Minnesota Election Results Utility
 
-(to be filled in later!)
+*(to be filled in later!)*
 
 ## TODO:
 
@@ -12,6 +12,10 @@
 - [ ] Add some detail to the FAQ on how to use the API
 - [ ] Maybe create interactive API documentation?
 
+
+## Potential Future Ideas
+
+- [ ] Ability to aggregate precinct level results to combine it with GeoJSON data (and ability to export as KML)
 
 ## Proposed Workflow
 
