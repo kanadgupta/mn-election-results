@@ -5,7 +5,7 @@
 // but feel free to use whatever libraries or frameworks you'd like through `package.json`.
 const express = require("express");
 const app = express();
-const parse = require("./lib/parse");
+const parsed = require("./lib/parse");
 const json = require("./lib/json");
 const csv = require("./lib/csv");
 
@@ -28,16 +28,11 @@ app.get("/", async (req, res) => {
   if (download && download !== "false" && download !== "0")
     disposition = "download";
 
-  let stream;
-
-  try {
-    const stream = await parse(url, res);
-  } catch (e) {
-    return res.status(400).send({ error: e.message });
-  }
-
   try {
     // TODO: look into why characters like the á in Julián Castro don't stringify properly
+    const stream = await parsed(url, res);
+    console.log("stream", stream);
+
     if (type === "csv") {
       // res.set("Content-Disposition", `${disposition}; filename="election-results.csv"`);
 
