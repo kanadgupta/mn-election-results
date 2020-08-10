@@ -34,11 +34,11 @@ app.get("/", async (req, res) => {
     const stream = await parsed(url, res);
     if (type === "csv") {
       res.set("Content-Type", "text/csv");
-      csv(stream, res); // writes CSV to res
+      return csv(stream, res); // writes CSV to res
     } else {
       res.set("Content-Disposition", `${disposition};`);
       res.set("Content-Type", "application/json");
-      json(stream, res); // writes CSV to res
+      return json(stream, res); // writes CSV to res
     }
   } catch (e) {
     return res.status(400).send({ error: e.message });
