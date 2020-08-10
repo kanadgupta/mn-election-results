@@ -37,7 +37,7 @@ app.get("/", async (req, res) => {
       if (disposition === "download") res.set("Content-Type", "text/csv");
       else res.set("Content-Type", "text/plain"); // this is the only way we can view CSVs in the browser
       return csv(stream, res); // writes CSV to res
-    } else {
+    } else { // default to JSON
       res.set("Content-Disposition", `${disposition};`);
       res.set("Content-Type", "application/json");
       return json(stream, res); // writes CSV to res
