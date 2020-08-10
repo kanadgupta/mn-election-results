@@ -1,8 +1,3 @@
-// server.js
-// where your node app starts
-
-// we've started you off with Express (https://expressjs.com/)
-// but feel free to use whatever libraries or frameworks you'd like through `package.json`.
 const express = require("express");
 const app = express();
 const parsed = require("./lib/parse");
@@ -13,6 +8,7 @@ const csv = require("./lib/csv");
 // https://expressjs.com/en/starter/static-files.html
 app.use(express.static("public"));
 
+// TODO: use these in the checks for the 'Accept' header
 const contentTypes = {
   csv: "text/csv",
   json: "application/json"
@@ -32,23 +28,21 @@ app.get("/", async (req, res) => {
     // TODO: look into why characters like the á in Julián Castro don't stringify properly
     const stream = await parsed(url, res);
 
-    // This feels a little dirty but not sure how to return a proper 400 AND
-    // not see an UnhandledPromiseRejectionWarning
+    // This feels a little dirty but I was running into a weird race condition...
+    // not sure how to return a proper 400 AND avoid an UnhandledPromiseRejectionWarning
     stream.on("error", err => {
-      return res.status(400).send({ error: err.message });
+      throw res.status(400).send({ error: err.message });
     });
 
     if (type === "csv") {
-      // res.set("Content-Disposition", `${disposition}; filename="election-results.csv"`);
-
       if (disposition === "download") res.set("Content-Type", "text/csv");
-      else res.set("Content-Type", "text/plain"); // this is the only way we can view CSVs in the browser
-      csv(stream, res); // writes CSV to res
+      else res.set("Content-Type", "text/plain"); // plaintext is the only way to view CSVs in the browser (I think)
+      csv(stream, res); // streams CSV to res
     } else {
       // default to JSON
       res.set("Content-Disposition", `${disposition};`);
       res.set("Content-Type", "application/json");
-      json(stream, res); // writes CSV to res
+      json(stream, res); // streams JSON to res
     }
   } catch (e) {
     return res.status(400).send({ error: e.message });

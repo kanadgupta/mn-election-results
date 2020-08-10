@@ -8,7 +8,7 @@ const dreamsForm = document.querySelector("form");
 const togglepivot = function() {
   const newVisibility =
     $("#pivot-output").css("display") === "block" ? "none" : "block";
-  $("#pivot-output").css("display", newVisibility)
+  $("#pivot-output").css("display", newVisibility);
 };
 
 $(function() {
@@ -18,12 +18,25 @@ $(function() {
     event.preventDefault();
 
     let newDream = dreamsForm.elements.dream.value;
-    
-    $("a.json.view").attr("href", `/?url=${encodeURIComponent(newDream)}&type=json`);
-    $("a.json.download").attr("href", `/?url=${encodeURIComponent(newDream)}&type=json&download=true`);
-    $("a.csv.view").attr("href", `/?url=${encodeURIComponent(newDream)}&type=csv`);
-    $("a.csv.download").attr("href", `/?url=${encodeURIComponent(newDream)}&type=csv&download=true`);
 
+    $("a.json.view").attr(
+      "href",
+      `/?url=${encodeURIComponent(newDream)}&type=json`
+    );
+    $("a.json.download").attr(
+      "href",
+      `/?url=${encodeURIComponent(newDream)}&type=json&download=true`
+    );
+    $("a.csv.view").attr(
+      "href",
+      `/?url=${encodeURIComponent(newDream)}&type=csv`
+    );
+    $("a.csv.download").attr(
+      "href",
+      `/?url=${encodeURIComponent(newDream)}&type=csv&download=true`
+    );
+
+    $(".result").css("display", "none");
     $(".result.loading").css("display", "grid");
 
     fetch(`/?url=${encodeURIComponent(newDream)}`, {
