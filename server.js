@@ -32,21 +32,23 @@ app.get("/", async (req, res) => {
     // TODO: look into why characters like the á in Julián Castro don't stringify properly
     const stream = await parsed(url, res);
 
-    console.log("stream object:", stream);
-
-    if (stream === undefined) throw new Error("Unable to parse");
+    // This feels a little dirty but not sure how to return a proper 400 AND
+    // not see an UnhandledPromiseRejectionWarning
+    stream.on("error", err => {
+      return res.status(400).send({ error: err.message });
+    });
 
     if (type === "csv") {
       // res.set("Content-Disposition", `${disposition}; filename="election-results.csv"`);
 
       if (disposition === "download") res.set("Content-Type", "text/csv");
       else res.set("Content-Type", "text/plain"); // this is the only way we can view CSVs in the browser
-      return csv(stream, res); // writes CSV to res
+      csv(stream, res); // writes CSV to res
     } else {
       // default to JSON
       res.set("Content-Disposition", `${disposition};`);
       res.set("Content-Type", "application/json");
-      return json(stream, res); // writes CSV to res
+      json(stream, res); // writes CSV to res
     }
   } catch (e) {
     return res.status(400).send({ error: e.message });
