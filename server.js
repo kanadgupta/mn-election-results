@@ -29,13 +29,13 @@ app.get("/", async (req, res) => {
     disposition = "download";
 
   try {
-    // TODO: look into why Julián Castro doesn't stringify properly
+    // TODO: look into why characters like the á in Julián Castro don't stringify properly
     const stream = await parsed(url, res);
     if (type === "csv") {
       // res.set("Content-Disposition", `${disposition}; filename="election-results.csv"`);
 
       if (disposition === "download") res.set("Content-Type", "text/csv");
-      else res.set("Content-Type", "text/plain");
+      else res.set("Content-Type", "text/plain"); // this is the only way we can view CSVs in the browser
       return csv(stream, res); // writes CSV to res
     } else {
       res.set("Content-Disposition", `${disposition};`);
