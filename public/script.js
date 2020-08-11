@@ -113,12 +113,13 @@ $(function() {
           {
             aggregatorName: "Integer Sum",
             hiddenFromDragDrop: ["Suffix (not used)"],
-            renderers,
-            rows: ["Province"],
+            // renderers,
+            rows: ["State", "County ID", "Precinct Number (when applicable)"],
             cols: [
               "Party ID",
               "Candidate Name (First/Last/Suffix all in one field)"
-            ]
+            ],
+            vals: ["Votes for Candidate"]
           },
           true
         )
