@@ -10,6 +10,15 @@ body {
   line-height: 1.5em;
 }
 
+body::after {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  z-index: -1; /* hide images */
+  content: url(https://glitch.com/edit/images/emojis/clipboard.png); /* url(img2.png) url(img3.gif) url(img4.jpg);   // load images */
+}
+
 h1 {
   font-style: italic;
   color: #373fff;

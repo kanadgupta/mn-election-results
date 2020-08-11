@@ -38,16 +38,16 @@ function copyGoogleSheetsFormula() {
   navigator.clipboard.writeText(formula).then(
     function() {
       /* clipboard successfully set */
-      console.log("clipboard successfully set");
-      $("a.result.gsheet").text();
-      $("a.result.gsheet").css("background-image");
+      const prevText = $("a.result.gsheet").text();
+      const prevImage = $("a.result.gsheet").css("background-image");
       $("a.result.gsheet").text("Copied To Clipboard!");
       $("a.result.gsheet").css(
         "background-image",
         "url(https://glitch.com/edit/images/emojis/clipboard.png)"
       );
       setTimeout(() => {
-        console.log("asdf");
+        $("a.result.gsheet").text(prevText);
+        $("a.result.gsheet").css("background-image", prevImage);
       }, 3000);
     },
     function() {
