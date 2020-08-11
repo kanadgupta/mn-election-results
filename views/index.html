@@ -52,8 +52,8 @@
       </h2>
 
       <p>
-        This is a tiny open-source utility for handling raw election results
-        data provided by
+        This is a tiny, fully open-source utility for handling raw election
+        results data provided by
         <a
           href="https://www.sos.state.mn.us/elections-voting/election-results"
           target="_blank"
@@ -273,7 +273,19 @@
           </p>
 
           <p class="question">How well does this handle large files?</p>
-          <p>I guess we'll find out! This uses Node.js streams to pipe data as it's being read — meaning that it should scale fairly well. </p>
+          <p>
+            I guess we'll find out! I have yet to run into any issues
+            retrieving, parsing, and writing the data in my testing. The only
+            slowness I've seen is with the pivot table (lol). This uses Node.js
+            streams to pipe data into the response as the file is being read
+            from the origin — meaning that it should scale quite well.
+          </p>
+          <p>
+            I should note that it is my first time working with Node.js
+            streams/pipes — so if you are so inclined, please take a look at the
+            source code (available by clicking the floating fish in the
+            top-right corner). I'd love to get some feedback!
+          </p>
 
           <p class="question">How can I submit feedback or questions?</p>
           <p>
