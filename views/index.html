@@ -43,7 +43,7 @@
   </head>
   <body>
     <header>
-      <h1>Minnesota Election Results Utility</h1>
+      <h1><a href="/">Minnesota Election Results Utility</a></h1>
     </header>
 
     <main>
@@ -65,7 +65,7 @@
 
       <p>
         To get started, enter a link to a raw election results file below. The
-        web page should look something like
+        page should look something like
         <a class="sample" target="_blank" noreferrer noopener>this!</a>
       </p>
 
@@ -132,18 +132,18 @@
             Basically, after each election, the Minnesota Secretary of State
             posts raw election results data
             <a class="sample" target="_blank" noreferrer noopener>like this</a>.
-            Over the years, I've had to do the same sort of data-mangling to
-            make this data usable.
+            Over the years, I've had to do the same sort of pre-processing to
+            make this data usable with modern tools.
           </p>
           <p>
-            This tool will (hopefully!) save you the trouble of pre-processing
-            the data so you can do whatever analysis you need to.
+            Hopefully, this tool will save you the trouble of pre-processing the
+            data so you can do whatever analysis you need to.
           </p>
           <p class="question" id="link-help">
             How do I find a link that will work with this tool?
           </p>
           <p>
-            It just takes a few easy steps!
+            It's easy — just takes a few steps!
           </p>
           <ol>
             <li>
@@ -191,7 +191,15 @@
               query parameters (more info below)
             </li>
             <li>
-              Copying a Google Sheets IMPORTDATA formula to clipboard
+              Copy a
+              <a
+                href="https://support.google.com/docs/answer/3093335?hl=en"
+                target="_blank"
+                noreferrer
+                noopener
+                >Google Sheets IMPORTDATA formula</a
+              >
+              to clipboard
             </li>
             <li>
               Pivoting and visualizing raw election results (<a
@@ -207,22 +215,22 @@
           <p class="question">How does the API work?</p>
 
           <p>
-            The API is simply just the base URL you see in the address bar with
+            The API is just the <a href="/">base URL for this app</a> along with
             the following passed as URL query parameters (i.e.
-            <code>?url=http://example.com&type=json</code>):
+            <code>?url=http://example.com&type=json&download=true</code>):
           </p>
           <ul>
             <li>
-              <b>url</b> (required): This is the
+              <b>url</b> (required): This is the link to the text file.
+              Basically what's passed into the above form! Depending on the URL,
+              it may need to be
               <a
                 href="https://en.wikipedia.org/wiki/Percent-encoding"
                 target="_blank"
                 noreferrer
                 noopener
                 >URL-encoded</a
-              >
-              link to the text file. Basically what's passed into the above
-              form!
+              >.
             </li>
             <li>
               <b>type</b>: Can either be <code>csv</code> or <code>json</code>.
@@ -234,14 +242,22 @@
                 noopener
                 ><code>Accept</code> request header</a
               >
-              with <code>text/csv</code> or
-              <code>application/json</code>, that takes precedence. This
-              defaults to rendering this page with the form filled in.
+              with <code>text/csv</code> or <code>application/json</code>, that
+              takes precedence. This defaults to rendering this page with the
+              form filled in.
             </li>
             <li>
-              <b>download</b>: defaults to rendering the file in the browser. If set to <code>true</code>, it will attempt to 
+              <b>download</b>: This defaults to rendering the file in the
+              browser. If set to <code>true</code>, it <i>should</i> download
+              the file in the browser. This hasn't been tested in a lot of
+              browsers, so it might not work as intended... lol
             </li>
           </ul>
+
+          <p class="question">
+            This pivot table is overwhelming! What's it for?
+          </p>
+          <p>Pivot tables are really </p>
 
           <p class="question">How can I submit feedback?</p>
           <p>

@@ -6,8 +6,6 @@ const urlForm = document.querySelector("form");
 
 const togglepivot = function() {
   $(".pivot").toggleClass("hidden");
-  // $("a.result.pivot").toggleClass("hidden");
-  // $("#pivot-output").toggleClass("hidden");
 };
 
 // Once user has submitted a URL successfully,
@@ -24,8 +22,8 @@ function updateURL(url) {
   }
 }
 
-// Constructs Google Sheets Import formula
-// and copies it to users clipboard
+// Constructs Google Sheets IMPORTDATA formula
+// and copies it to user's clipboard
 function copyGoogleSheetsFormula() {
   const formula = `=IMPORTDATA("${window.location.href}&type=csv")`;
   navigator.clipboard.writeText(formula).then(
@@ -47,8 +45,8 @@ $(function() {
   // Populate sample URL throughout template
   const sampleUrl =
     "https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt";
-  $("a.encoded-sample").attr("href", `/?url=${encodeURIComponent(sampleUrl)}`);
   $("a.sample").attr("href", sampleUrl);
+  $("a.encoded-sample").attr("href", `/?url=${encodeURIComponent(sampleUrl)}`);
 
   // If the page is loaded with a query param, run it through the API
   // and populate it in the form (makes it easy to share!)
