@@ -118,19 +118,20 @@ a.result {
 }
 
 a.result.download {
-  background-image: url("https://glitch.com/edit/images/emojis/turtle.png");
+/*   background-image: url("https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Fturtle.png"); */
+  background-image: url("https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Fcomputer.png");
 }
 
 a.result.view {
-  background-image: url("https://glitch.com/edit/images/emojis/eyes.png");
+  background-image: url("https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Feyes.png");
 }
 
 a.result.gsheet {
-  background-image: url("https://cdn.glitch.com/project-avatar/649d5871-e041-4e46-8908-9ff392db5968.png?2017-05-04T20:55:55.096Z");
+  background-image: url("https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Fgsheets.png");
 }
 
 a.result.pivot {
-  background-image: url("https://glitch.com/edit/images/emojis/arrow-down.png");
+  background-image: url("https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Farrow-down.png");
 }
 
 a.result:hover {
