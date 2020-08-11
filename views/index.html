@@ -105,7 +105,9 @@
             >Download CSV</a
           >
           <a class="result gsheet" onclick="copyGoogleSheetsFormula()"></a>
-          <a class="result pivot hidden" onclick="togglepivot()">Pivot Table</a>
+          <a class="result pivot hidden" onclick="togglepivot()"
+            >Pivot Table (beta)</a
+          >
         </div>
       </div>
 
@@ -201,11 +203,45 @@
               >)
             </li>
           </ul>
-          
-                    <p class="question">How does the API work?</p>
 
-          <p>The API is simply just the base URL with the following passed as query parameters</p>
+          <p class="question">How does the API work?</p>
 
+          <p>
+            The API is simply just the base URL you see in the address bar with
+            the following passed as URL query parameters (i.e.
+            <code>?url=http://example.com&type=json</code>):
+          </p>
+          <ul>
+            <li>
+              <b>url</b> (required): This is the
+              <a
+                href="https://en.wikipedia.org/wiki/Percent-encoding"
+                target="_blank"
+                noreferrer
+                noopener
+                >URL-encoded</a
+              >
+              link to the text file. Basically what's passed into the above
+              form!
+            </li>
+            <li>
+              <b>type</b>: Can either be <code>csv</code> or <code>json</code>.
+              If you include an
+              <a
+                href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept"
+                target="_blank"
+                noreferrer
+                noopener
+                ><code>Accept</code> request header</a
+              >
+              with <code>text/csv</code> or
+              <code>application/json</code>, that takes precedence. This
+              defaults to rendering this page with the form filled in.
+            </li>
+            <li>
+              <b>download</b>: defaults to rendering the file in the browser. If set to <code>true</code>, it will attempt to 
+            </li>
+          </ul>
 
           <p class="question">How can I submit feedback?</p>
           <p>
