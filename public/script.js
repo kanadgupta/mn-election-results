@@ -108,7 +108,20 @@ $(function() {
         return response.json();
       }) // parse the JSON from the server
       .then(response =>
-        $("#pivot-output").pivotUI(response, { renderers, unusedAttrsVertical: true }, true)
+        $("#pivot-output").pivotUI(
+          response,
+          {
+            aggregatorName: "Integer Sum",
+            hiddenFromDragDrop: ["Suffix (not used)"],
+            renderers,
+            rows: ["Province"],
+            cols: [
+              "Party ID",
+              "Candidate Name (First/Last/Suffix all in one field)"
+            ]
+          },
+          true
+        )
       );
   }
 
