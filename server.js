@@ -1,3 +1,4 @@
+const contentType = require("content-type");
 const express = require("express");
 const app = express();
 const parsed = require("./lib/parse");
@@ -23,6 +24,8 @@ app.use("/", (req, res, next) => {
   if (type) req.type = type;
 
   // Accept header takes precedent over query parameter
+  const accept = req.get("accept") && contentType.parse(req.get("accept")) && contentType.parse(req.get("accept")).type;
+  
   if (
     req.get("accept") &&
     Object.keys(contentTypes).includes(req.get("accept"))
