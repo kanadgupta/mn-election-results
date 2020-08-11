@@ -108,10 +108,8 @@
           <a class="result download csv" target="_blank" noreferrer noopener
             >Download CSV</a
           >
-          <a class="result gsheet" onclick="copyGoogleSheetsFormula()"
-            >Google Sheets Formula</a
-          >
-          <a class="result pivot" onclick="togglepivot()">View Pivot Table</a>
+          <a class="result gsheet" onclick="copyGoogleSheetsFormula()"></a>
+          <a class="result pivot hidden" onclick="togglepivot()">Pivot Table</a>
         </div>
       </div>
 
@@ -124,7 +122,10 @@
         </p>
       </div>
 
-      <div id="pivot-output" style="margin: 10px;"></div>
+      <h2 class="pivot hidden">
+        Pivot Table
+      </h2>
+      <div id="pivot-output" class="pivot hidden" style="margin: 10px;"></div>
 
       <div id="faq">
         <details>

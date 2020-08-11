@@ -5,13 +5,9 @@
 const urlForm = document.querySelector("form");
 
 const togglepivot = function() {
-  const newVisibility =
-    $("#pivot-output").css("display") === "block" ? "none" : "block";
-  const newText =
-    $("#pivot-output").css("display") === "block" ? "View" : "Hide";
-  $("a.result.pivot").text(`${newText} Pivot Table`);
-  $("a.result.pivot").toggleClass("hide");
-  $("#pivot-output").css("display", newVisibility);
+  $(".pivot").toggleClass("hidden");
+  // $("a.result.pivot").toggleClass("hidden");
+  // $("#pivot-output").toggleClass("hidden");
 };
 
 // Once user has submitted a URL successfully,
@@ -33,10 +29,8 @@ function copyGoogleSheetsFormula() {
   navigator.clipboard.writeText(formula).then(
     function() {
       /* clipboard successfully set */
-      $("a.result.gsheet").text("Copied To Clipboard!");
       $("a.result.gsheet").addClass("copied");
       setTimeout(() => {
-        $("a.result.gsheet").text("Google Sheets Formula");
         $("a.result.gsheet").removeClass("copied");
       }, 3000);
     },

@@ -125,12 +125,28 @@ a.result.gsheet.copied {
   background-image: url("https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Fclipboard.png");
 }
 
-a.result.pivot {
+a.result.gsheet::before {
+  content: "Google Sheets Formula"
+}
+
+a.result.gsheet.copied::before {
+  content: "Copied To Clipboard"
+}
+
+a.result.pivot.hidden {
   background-image: url("https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Farrow-down.png");
 }
 
-a.result.pivot.hide {
+a.result.pivot {
   background-image: url("https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Farrow-up.png");
+}
+
+a.result.pivot.hidden::before {
+  content: "View "
+}
+
+a.result.pivot::before {
+  content: "Hide "
 }
 
 a.result:hover {
@@ -151,7 +167,7 @@ summary > span {
   margin-top: 50px;
 }
 
-#pivot-output {
+#pivot-output.hidden {
   display: none;
 }
 
