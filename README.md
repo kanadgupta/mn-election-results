@@ -9,11 +9,11 @@
 - [x] Add support for "Accept" request headers
 - [x] Add support for query params that populate landing page
 - [x] Simplify pivot table by pre-populating certain fields
-- [ ] Add a copy-to-clipboard for the Google Sheets formula
+- [x] Add a copy-to-clipboard for the Google Sheets formula
+- [x] Add some detail to the FAQ on the pivot table
+- [x] Add some detail to the FAQ on how to use the API
 - [ ] More helpful error messages
-- [ ] Add some detail to the FAQ on the pivot table
-- [ ] Add some detail to the FAQ on how to use the API
-- [ ] Add an option to override headers?
+- [ ] Add an option to override column headers?
 - [ ] Maybe create interactive API documentation?
 
 

@@ -1,7 +1,7 @@
 {
   "name": "mn-election-results",
   "version": "0.0.1",
-  "description": "A simple tool for handling raw election results from the Minnesota Secretary of State.",
+  "description": "A simple tool for handling raw election results data from the Minnesota Secretary of State.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

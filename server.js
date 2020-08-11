@@ -36,7 +36,7 @@ app.use("/", (req, res, next) => {
 app.get("/", async (req, res) => {
   const { url } = req.query;
 
-  if (req.type && url) {
+  if (url && req.type) {
     try {
       const stream = await parsed(url, res);
 
