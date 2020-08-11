@@ -9,13 +9,8 @@ const togglepivot = function() {
     $("#pivot-output").css("display") === "block" ? "none" : "block";
   const newText =
     $("#pivot-output").css("display") === "block" ? "View" : "Hide";
-  const newArrow =
-    $("#pivot-output").css("display") === "block" ? "down" : "up";
   $("a.result.pivot").text(`${newText} Pivot Table`);
-  $("a.result.pivot").css(
-    "background-image",
-    `url(https://glitch.com/edit/images/emojis/arrow-${newArrow}.png)`
-  );
+  $("a.result.pivot").toggleClass("hide");
   $("#pivot-output").css("display", newVisibility);
 };
 
@@ -38,16 +33,11 @@ function copyGoogleSheetsFormula() {
   navigator.clipboard.writeText(formula).then(
     function() {
       /* clipboard successfully set */
-      const prevText = $("a.result.gsheet").text();
-      const prevImage = $("a.result.gsheet").css("background-image");
       $("a.result.gsheet").text("Copied To Clipboard!");
-      $("a.result.gsheet").css(
-        "background-image",
-        "url(https://glitch.com/edit/images/emojis/clipboard.png)"
-      );
+      $("a.result.gsheet").addClass("copied");
       setTimeout(() => {
-        $("a.result.gsheet").text(prevText);
-        $("a.result.gsheet").css("background-image", prevImage);
+        $("a.result.gsheet").text("Google Sheets Formula");
+        $("a.result.gsheet").removeClass("copied");
       }, 3000);
     },
     function() {
