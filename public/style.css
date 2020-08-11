@@ -53,8 +53,7 @@ form {
   margin: 0;
 }
 
-input,
-select {
+input {
   border: 1px solid silver;
   display: block;
   font-size: 16px;
@@ -76,6 +75,11 @@ form button {
 
 form button:hover {
   background-color: lavender;
+}
+
+form p {
+  font-size: 80%;
+  margin: -13px 0 0px;
 }
 
 a {
@@ -126,11 +130,11 @@ a.result.gsheet.copied {
 }
 
 a.result.gsheet::before {
-  content: "Google Sheets Formula"
+  content: "Google Sheets Formula";
 }
 
 a.result.gsheet.copied::before {
-  content: "Copied To Clipboard"
+  content: "Copied To Clipboard";
 }
 
 a.result.pivot.hidden {
@@ -142,11 +146,11 @@ a.result.pivot {
 }
 
 a.result.pivot.hidden::before {
-  content: "View "
+  content: "View ";
 }
 
 a.result.pivot::before {
-  content: "Hide "
+  content: "Hide ";
 }
 
 a.result:hover {

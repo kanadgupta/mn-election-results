@@ -70,15 +70,12 @@
         >
       </p>
 
-      <!--   TODO: move this into the form itself     -->
-      <p>
-        Confused?
-        <a class="encoded-sample">Click here to see a sample result!</a>
-      </p>
-
       <form>
         <label title="URL for Election Results Text File">
-          Raw Election Results URL:
+          Raw Election Results URL
+          <p>
+            <a class="encoded-sample">Click here to see a sample!</a>
+          </p>
           <input name="url" type="text" required placeholder="Your URL Here" />
         </label>
         <button type="submit" id="submit-url">View Election Data</button>
@@ -122,9 +119,6 @@
         </p>
       </div>
 
-      <h2 class="pivot hidden">
-        Pivot Table
-      </h2>
       <div id="pivot-output" class="pivot hidden" style="margin: 10px;"></div>
 
       <div id="faq">

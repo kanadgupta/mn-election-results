@@ -24,10 +24,12 @@ function updateURL(url) {
   }
 }
 
+// Constructs Google Sheets Import formula
+// and copies it to users clipboard
 function copyGoogleSheetsFormula() {
   const formula = `=IMPORTDATA("${window.location.href}&type=csv")`;
   navigator.clipboard.writeText(formula).then(
-    function() {
+    () => {
       /* clipboard successfully set */
       $("a.result.gsheet").addClass("copied");
       setTimeout(() => {
