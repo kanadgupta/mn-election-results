@@ -108,7 +108,7 @@ $(function() {
         return response.json();
       }) // parse the JSON from the server
       .then(response =>
-        $("#pivot-output").pivotUI(response, { renderers }, true)
+        $("#pivot-output").pivotUI(response, { renderers, unusedAttrsVertical: true }, true)
       );
   }
 
