@@ -111,10 +111,16 @@ $(function() {
           response,
           {
             aggregatorName: "Integer Sum",
-            hiddenFromDragDrop: ["Suffix (not used)"],
+            hiddenFromDragDrop: [
+              "Suffix (not used)",
+              "Incumbent Code (not used)",
+              "Candidate ID",
+              "Office ID"
+            ],
             renderers,
             rows: ["State", "County ID", "Precinct Number (when applicable)"],
             cols: [
+              "Office Name",
               "Party ID",
               "Candidate Name (First/Last/Suffix all in one field)"
             ],
@@ -124,7 +130,7 @@ $(function() {
         )
       );
   }
-  
+
   // a bunch of miscellaneous pivot table utilities
   const renderers = $.extend(
     $.pivotUtilities.renderers,

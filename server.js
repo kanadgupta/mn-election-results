@@ -38,7 +38,6 @@ app.get("/", async (req, res) => {
 
   if (req.type && url) {
     try {
-      // TODO: look into why characters like the á in Julián Castro don't stringify properly
       const stream = await parsed(url, res);
 
       // This feels a little dirty but I was running into a weird race condition...

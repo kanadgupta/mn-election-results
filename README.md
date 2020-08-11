@@ -4,9 +4,12 @@
 
 ## TODO:
 
-- [ ] Figure out parsing issues with special characters (e.g. á)
-- [ ] Make the "view" and "download" links into buttons
-- [ ] Add support for "Accept" request headers
+- [x] Figure out parsing issues with special characters (e.g. á)
+- [x] Make the "view" and "download" links into buttons
+- [x] Add support for "Accept" request headers
+- [x] Add support for query params that populate landing page
+- [x] Simplify pivot table by pre-populating certain fields
+- [ ] Add a copy-to-clipboard for the Google Sheets formula
 - [ ] More helpful error messages
 - [ ] Add some detail to the FAQ on the pivot table
 - [ ] Add some detail to the FAQ on how to use the API
