@@ -29,6 +29,7 @@ $(function() {
     if (url) {
       fetchData(url);
       $('input[name="url"]').val(url);
+      urlForm.elements.url.focus();
     }
   };
 
@@ -62,8 +63,8 @@ $(function() {
     fetchData(newUrl);
 
     // reset form
-    urlForm.reset();
-    urlForm.elements.dream.focus();
+    // urlForm.reset();
+    urlForm.elements.url.focus();
   });
 
   const renderers = $.extend(

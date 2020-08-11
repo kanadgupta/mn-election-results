@@ -8,12 +8,12 @@ const csv = require("./lib/csv");
 // https://expressjs.com/en/starter/static-files.html
 app.use(express.static("public"));
 
-// TODO: use these in the checks for the 'Accept' header
 const contentTypes = {
   "text/csv": "csv",
   "application/json": "json"
 };
 
+// middleware for setting content disposition and type
 app.use("/", (req, res, next) => {
   const { download, type } = req.query;
   req.disposition = "inline";
@@ -29,8 +29,6 @@ app.use("/", (req, res, next) => {
   )
     req.type = contentTypes[req.get("accept")];
 
-  console.log("req.type",req.type)
-  console.log("req.dispositio",req.dispositio)
   next();
 });
 
@@ -38,33 +36,32 @@ app.use("/", (req, res, next) => {
 app.get("/", async (req, res) => {
   const { url } = req.query;
 
-  try {
-    // TODO: look into why characters like the á in Julián Castro don't stringify properly
-    const stream = await parsed(url, res);
+  if (req.type && url) {
+    try {
+      // TODO: look into why characters like the á in Julián Castro don't stringify properly
+      const stream = await parsed(url, res);
 
-    // This feels a little dirty but I was running into a weird race condition...
-    // not sure how to return a proper 400 AND avoid an UnhandledPromiseRejectionWarning
-    stream.on("error", err => {
-      throw res.status(400).send({ error: err.message });
-    });
-    
-    console.log(req.type)
+      // This feels a little dirty but I was running into a weird race condition...
+      // not sure how to return a proper 400 AND avoid an UnhandledPromiseRejectionWarning
+      stream.on("error", err => {
+        throw res.status(400).send({ error: err.message });
+      });
 
-    if (req.type === "csv") {
-      if (req.disposition === "download") res.set("Content-Type", "text/csv");
-      else res.set("Content-Type", "text/plain"); // plaintext is the only way to view CSVs in the browser (I think)
-      csv(stream, res); // streams CSV to res
-    } else if (req.type === "json") {
-      // default to JSON
-      res.set("Content-Disposition", `${req.disposition};`);
-      res.set("Content-Type", "application/json");
-      json(stream, res); // streams JSON to res
-    } else {
-      return res.sendFile(__dirname + "/views/index.html");
+      if (req.type === "csv") {
+        if (req.disposition === "download") res.set("Content-Type", "text/csv");
+        else res.set("Content-Type", "text/plain"); // plaintext is the only way to view CSVs in the browser (I think)
+        csv(stream, res); // streams CSV to res
+      } else if (req.type === "json") {
+        // default to JSON
+        res.set("Content-Disposition", `${req.disposition};`);
+        res.set("Content-Type", "application/json");
+        json(stream, res); // streams JSON to res
+      }
+    } catch (e) {
+      return res.status(400).send({ error: e.message });
     }
-  } catch (e) {
-    return res.status(400).send({ error: e.message });
   }
+  return res.sendFile(__dirname + "/views/index.html");
 });
 
 // listen for requests :)
