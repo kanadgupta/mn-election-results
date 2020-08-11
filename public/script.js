@@ -2,8 +2,7 @@
 // run by the browser each time the page is loaded
 
 // define variables that reference elements on our page
-const dreamsList = document.getElementById("dreams");
-const dreamsForm = document.querySelector("form");
+const urlForm = document.querySelector("form");
 
 const togglepivot = function() {
   const newVisibility =
@@ -27,41 +26,44 @@ $(function() {
   window.onload = () => {
     let params = new URL(document.location).searchParams;
     let url = params.get("url");
-    if (url) fetchData(url);
+    if (url) {
+      fetchData(url);
+      $('input[name="url"]').val(url);
+    }
   };
 
-  // listen for the form to be submitted and add a new dream when it is
-  dreamsForm.addEventListener("submit", event => {
+  // listen for the form to be submitted and act upon the URL when it is
+  urlForm.addEventListener("submit", event => {
     // stop our form submission from refreshing the page
     event.preventDefault();
 
-    let newDream = dreamsForm.elements.dream.value;
+    let newUrl = urlForm.elements.url.value;
 
     $("a.json.view").attr(
       "href",
-      `/?url=${encodeURIComponent(newDream)}&type=json`
+      `/?url=${encodeURIComponent(newUrl)}&type=json`
     );
     $("a.json.download").attr(
       "href",
-      `/?url=${encodeURIComponent(newDream)}&type=json&download=true`
+      `/?url=${encodeURIComponent(newUrl)}&type=json&download=true`
     );
     $("a.csv.view").attr(
       "href",
-      `/?url=${encodeURIComponent(newDream)}&type=csv`
+      `/?url=${encodeURIComponent(newUrl)}&type=csv`
     );
     $("a.csv.download").attr(
       "href",
-      `/?url=${encodeURIComponent(newDream)}&type=csv&download=true`
+      `/?url=${encodeURIComponent(newUrl)}&type=csv&download=true`
     );
 
     $(".result").css("display", "none");
     $(".result.loading").css("display", "grid");
 
-    fetchData(newDream);
+    fetchData(newUrl);
 
     // reset form
-    dreamsForm.reset();
-    dreamsForm.elements.dream.focus();
+    urlForm.reset();
+    urlForm.elements.dream.focus();
   });
 
   const renderers = $.extend(
