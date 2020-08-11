@@ -138,11 +138,11 @@ a.result.gsheet.copied {
 }
 
 a.result.gsheet::before {
-  content: "Google Sheets Formula";
+  content: "Import via Google Sheets";
 }
 
 a.result.gsheet.copied::before {
-  content: "Copied To Clipboard";
+  content: "Function Copied To Clipboard!";
 }
 
 a.result.pivot.hidden {
