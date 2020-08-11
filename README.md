@@ -13,6 +13,7 @@
 - [ ] More helpful error messages
 - [ ] Add some detail to the FAQ on the pivot table
 - [ ] Add some detail to the FAQ on how to use the API
+- [ ] Add an option to override headers?
 - [ ] Maybe create interactive API documentation?
 
 

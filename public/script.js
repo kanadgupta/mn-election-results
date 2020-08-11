@@ -33,6 +33,11 @@ function updateURL(url) {
   }
 }
 
+function copyGoogleSheetsFormula() {
+  console.log("copy something here");
+  console.log(window.location.href);
+}
+
 $(function() {
   // Populate sample URL throughout template
   const sampleUrl =
