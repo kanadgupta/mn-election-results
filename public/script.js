@@ -34,8 +34,27 @@ function updateURL(url) {
 }
 
 function copyGoogleSheetsFormula() {
-  console.log("copy something here");
-  console.log(window.location.href);
+  const formula = `=IMPORTDATA("${window.location.href}&type=csv")`;
+  navigator.clipboard.writeText(formula).then(
+    function() {
+      /* clipboard successfully set */
+      console.log("clipboard successfully set");
+      $("a.result.gsheet").text();
+      $("a.result.gsheet").css("background-image");
+      $("a.result.gsheet").text("Copied To Clipboard!");
+      $("a.result.gsheet").css(
+        "background-image",
+        "url(https://glitch.com/edit/images/emojis/clipboard.png)"
+      );
+      setTimeout(() => {
+        console.log("asdf");
+      }, 3000);
+    },
+    function() {
+      /* clipboard write failed */
+      console.log("clipboard write failed");
+    }
+  );
 }
 
 $(function() {

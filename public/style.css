@@ -116,6 +116,10 @@ a.result.view {
   background-image: url("https://glitch.com/edit/images/emojis/eyes.png");
 }
 
+a.result.gsheet {
+  background-image: url("https://cdn.glitch.com/project-avatar/649d5871-e041-4e46-8908-9ff392db5968.png?2017-05-04T20:55:55.096Z");
+}
+
 a.result.pivot {
   background-image: url("https://glitch.com/edit/images/emojis/arrow-down.png");
 }
