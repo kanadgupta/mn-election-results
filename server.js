@@ -50,12 +50,12 @@ app.get("/", async (req, res) => {
       if (req.type === "csv") {
         if (req.disposition === "download") res.set("Content-Type", "text/csv");
         else res.set("Content-Type", "text/plain"); // plaintext is the only way to view CSVs in the browser (I think)
-        csv(stream, res); // streams CSV to res
+        return csv(stream, res); // streams CSV to res
       } else if (req.type === "json") {
         // default to JSON
         res.set("Content-Disposition", `${req.disposition};`);
         res.set("Content-Type", "application/json");
-        json(stream, res); // streams JSON to res
+        return json(stream, res); // streams JSON to res
       }
     } catch (e) {
       return res.status(400).send({ error: e.message });

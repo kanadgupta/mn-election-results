@@ -40,23 +40,6 @@ $(function() {
 
     let newUrl = urlForm.elements.url.value;
 
-    $("a.json.view").attr(
-      "href",
-      `/?url=${encodeURIComponent(newUrl)}&type=json`
-    );
-    $("a.json.download").attr(
-      "href",
-      `/?url=${encodeURIComponent(newUrl)}&type=json&download=true`
-    );
-    $("a.csv.view").attr(
-      "href",
-      `/?url=${encodeURIComponent(newUrl)}&type=csv`
-    );
-    $("a.csv.download").attr(
-      "href",
-      `/?url=${encodeURIComponent(newUrl)}&type=csv&download=true`
-    );
-
     $("div.result").css("display", "none");
     $("div.result.loading").css("display", "grid");
 
@@ -102,6 +85,23 @@ $(function() {
           $("div.result.error").css("display", "grid");
           throw new Error("Invalid input");
         }
+        $("a.result.json.view").attr(
+          "href",
+          `/?url=${encodeURIComponent(url)}&type=json`
+        );
+        $("a.result.json.download").attr(
+          "href",
+          `/?url=${encodeURIComponent(url)}&type=json&download=true`
+        );
+        $("a.result.csv.view").attr(
+          "href",
+          `/?url=${encodeURIComponent(url)}&type=csv`
+        );
+        $("a.result.csv.download").attr(
+          "href",
+          `/?url=${encodeURIComponent(url)}&type=csv&download=true`
+        );
+
         updateURL(url);
         $("div.result").css("display", "none");
         $("div.result.success").css("display", "grid");
