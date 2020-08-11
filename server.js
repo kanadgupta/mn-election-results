@@ -23,14 +23,15 @@ app.use("/", (req, res, next) => {
 
   if (type) req.type = type;
 
-  // Accept header takes precedent over query parameter
-  const accept = req.get("accept") && contentType.parse(req.get("accept")) && contentType.parse(req.get("accept")).type;
-  
-  if (
-    req.get("accept") &&
-    Object.keys(contentTypes).includes(req.get("accept"))
-  )
-    req.type = contentTypes[req.get("accept")];
+  // Valid Accept header takes priority over query parameter
+  let accept;
+
+  try {
+    accept = req.get("accept") && contentType.parse(req.get("accept")).type;
+  } catch (e) {}
+
+  if (accept && Object.keys(contentTypes).includes(accept))
+    req.type = contentTypes[accept];
 
   next();
 });
