@@ -57,8 +57,8 @@ $(function() {
       `/?url=${encodeURIComponent(newUrl)}&type=csv&download=true`
     );
 
-    $(".result").css("display", "none");
-    $(".result.loading").css("display", "grid");
+    $("div.result").css("display", "none");
+    $("div.result.loading").css("display", "grid");
 
     fetchData(newUrl);
 
@@ -98,13 +98,13 @@ $(function() {
     })
       .then(response => {
         if (!response.ok) {
-          $(".result").css("display", "none");
-          $(".result.error").css("display", "grid");
+          $("div.result").css("display", "none");
+          $("div.result.error").css("display", "grid");
           throw new Error("Invalid input");
         }
         updateURL(url);
-        $(".result").css("display", "none");
-        $(".result.success").css("display", "grid");
+        $("div.result").css("display", "none");
+        $("div.result.success").css("display", "grid");
         return response.json();
       }) // parse the JSON from the server
       .then(response =>
