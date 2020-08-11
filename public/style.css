@@ -10,28 +10,6 @@ body {
   line-height: 1.5em;
 }
 
-/* https://stackoverflow.com/a/14390213 */
-body::after {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  z-index: -1; /* hide images */
-  content: url(
-      https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Fturtle.png
-    ) url(
-        https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Fcomputer.png
-      ) url(
-          https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Feyes.png
-        ) url(
-            https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Fgsheets.png
-          ) url(
-              https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Fclipboard.png
-            ) url(
-                https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Farrow-down.png
-              ) url(https://cdn.glitch.com/dd814c1f-2e6f-4a29-be37-1f2268c89b19%2Farrow-up.png); /* load images */
-}
-
 h1 {
   font-style: italic;
   color: #373fff;
