@@ -138,7 +138,7 @@ a.result.gsheet.copied {
 }
 
 a.result.gsheet::before {
-  content: "Import via Google Sheets";
+  content: "Google Sheets Import";
 }
 
 a.result.gsheet.copied::before {
