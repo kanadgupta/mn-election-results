@@ -7,6 +7,15 @@ const urlForm = document.querySelector("form");
 const togglepivot = function() {
   const newVisibility =
     $("#pivot-output").css("display") === "block" ? "none" : "block";
+  const newText =
+    $("#pivot-output").css("display") === "block" ? "View" : "Hide";
+  const newArrow =
+    $("#pivot-output").css("display") === "block" ? "down" : "up";
+  $("a.result.pivot").text(`${newText} Pivot Table`);
+  $("a.result.pivot").css(
+    "background-image",
+    `url(https://glitch.com/edit/images/emojis/arrow-${newArrow}.png)`
+  );
   $("#pivot-output").css("display", newVisibility);
 };
 
@@ -23,6 +32,13 @@ function updateURL(url) {
 }
 
 $(function() {
+  const sampleUrl =
+    "https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt";
+
+  $("a.encoded-sample").attr("href", `/?url=${encodeURIComponent(sampleUrl)}`);
+
+  $("a.sample").attr("href", sampleUrl);
+
   window.onload = () => {
     let params = new URL(document.location).searchParams;
     let url = params.get("url");
