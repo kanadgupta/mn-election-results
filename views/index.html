@@ -53,7 +53,7 @@
 
       <p>
         This is a tiny open-source utility for handling raw election results
-        from
+        data provided by
         <a
           href="https://www.sos.state.mn.us/elections-voting/election-results"
           target="_blank"
@@ -64,17 +64,16 @@
       </p>
 
       <p>
-        To get started, enter a link to a raw election results file below.
-        <a class="sample" target="_blank" noreferrer noopener
-          >The web page should look something like this!</a
-        >
+        To get started, enter a link to a raw election results file below. The
+        web page should look something like
+        <a class="sample" target="_blank" noreferrer noopener>this!</a>
       </p>
 
       <form>
         <label title="URL for Election Results Text File">
-          Raw Election Results URL
+          <b>Raw Election Results URL</b>
           <p>
-            <a class="encoded-sample">Click here to see a sample!</a>
+            <a class="encoded-sample">(here's a sample!)</a>
           </p>
           <input name="url" type="text" required placeholder="Your URL Here" />
         </label>
@@ -186,8 +185,11 @@
           <p>The following features are currently supported:</p>
           <ul>
             <li>
-              Download election results as CSV or JSON (with API access via URL
-              query parameters)
+              Download election results as CSV or JSON with API access via URL
+              query parameters (more info below)
+            </li>
+            <li>
+              Copying a Google Sheets IMPORTDATA formula to clipboard
             </li>
             <li>
               Pivoting and visualizing raw election results (<a
@@ -199,6 +201,11 @@
               >)
             </li>
           </ul>
+          
+                    <p class="question">How does the API work?</p>
+
+          <p>The API is simply just the base URL with the following passed as query parameters</p>
+
 
           <p class="question">How can I submit feedback?</p>
           <p>
