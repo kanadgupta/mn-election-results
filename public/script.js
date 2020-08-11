@@ -19,6 +19,8 @@ const togglepivot = function() {
   $("#pivot-output").css("display", newVisibility);
 };
 
+// Once user has submitted a URL successfully,
+// populate the query parameters in address bar without refreshing page
 function updateURL(url) {
   if (history.pushState) {
     const newurl =
@@ -32,13 +34,14 @@ function updateURL(url) {
 }
 
 $(function() {
+  // Populate sample URL throughout template
   const sampleUrl =
     "https://electionresultsfiles.sos.state.mn.us/20200303/PNPStatewide.txt";
-
   $("a.encoded-sample").attr("href", `/?url=${encodeURIComponent(sampleUrl)}`);
-
   $("a.sample").attr("href", sampleUrl);
 
+  // If the page is loaded with a query param, run it through the API
+  // and populate it in the form (makes it easy to share!)
   window.onload = () => {
     let params = new URL(document.location).searchParams;
     let url = params.get("url");
@@ -56,16 +59,73 @@ $(function() {
 
     let newUrl = urlForm.elements.url.value;
 
-    $("div.result").css("display", "none");
-    $("div.result.loading").css("display", "grid");
-
     fetchData(newUrl);
 
-    // reset form
-    // urlForm.reset();
     urlForm.elements.url.focus();
   });
 
+  // fetch parsed JSON for input URL and load pivot table
+  function fetchData(url) {
+    // Show loading modal
+    $("div.result").css("display", "none");
+    $("div.result.loading").css("display", "grid");
+
+    fetch(`/?url=${encodeURIComponent(url)}`, {
+      headers: { Accept: "application/json" }
+    })
+      .then(response => {
+        if (!response.ok) {
+          // Show error message
+          $("div.result").css("display", "none");
+          $("div.result.error").css("display", "grid");
+          throw new Error("Invalid input");
+        }
+        // if success, populate CSV and JSON URLs
+        $("a.result.json.view").attr(
+          "href",
+          `/?url=${encodeURIComponent(url)}&type=json`
+        );
+        $("a.result.json.download").attr(
+          "href",
+          `/?url=${encodeURIComponent(url)}&type=json&download=true`
+        );
+        $("a.result.csv.view").attr(
+          "href",
+          `/?url=${encodeURIComponent(url)}&type=csv`
+        );
+        $("a.result.csv.download").attr(
+          "href",
+          `/?url=${encodeURIComponent(url)}&type=csv&download=true`
+        );
+
+        updateURL(url);
+
+        // display success message
+        $("div.result").css("display", "none");
+        $("div.result.success").css("display", "grid");
+        return response.json();
+      }) // parse the JSON from the server
+      .then(response =>
+        // render pivot table
+        $("#pivot-output").pivotUI(
+          response,
+          {
+            aggregatorName: "Integer Sum",
+            hiddenFromDragDrop: ["Suffix (not used)"],
+            renderers,
+            rows: ["State", "County ID", "Precinct Number (when applicable)"],
+            cols: [
+              "Party ID",
+              "Candidate Name (First/Last/Suffix all in one field)"
+            ],
+            vals: ["Votes for Candidate"]
+          },
+          true
+        )
+      );
+  }
+  
+  // a bunch of miscellaneous pivot table utilities
   const renderers = $.extend(
     $.pivotUtilities.renderers,
     $.pivotUtilities.plotly_renderers,
@@ -90,57 +150,6 @@ $(function() {
       .removeClass("greyborder")
       .addClass("whiteborder");
   };
-
-  function fetchData(url) {
-    fetch(`/?url=${encodeURIComponent(url)}`, {
-      headers: { Accept: "application/json" }
-    })
-      .then(response => {
-        if (!response.ok) {
-          $("div.result").css("display", "none");
-          $("div.result.error").css("display", "grid");
-          throw new Error("Invalid input");
-        }
-        $("a.result.json.view").attr(
-          "href",
-          `/?url=${encodeURIComponent(url)}&type=json`
-        );
-        $("a.result.json.download").attr(
-          "href",
-          `/?url=${encodeURIComponent(url)}&type=json&download=true`
-        );
-        $("a.result.csv.view").attr(
-          "href",
-          `/?url=${encodeURIComponent(url)}&type=csv`
-        );
-        $("a.result.csv.download").attr(
-          "href",
-          `/?url=${encodeURIComponent(url)}&type=csv&download=true`
-        );
-
-        updateURL(url);
-        $("div.result").css("display", "none");
-        $("div.result.success").css("display", "grid");
-        return response.json();
-      }) // parse the JSON from the server
-      .then(response =>
-        $("#pivot-output").pivotUI(
-          response,
-          {
-            aggregatorName: "Integer Sum",
-            hiddenFromDragDrop: ["Suffix (not used)"],
-            // renderers,
-            rows: ["State", "County ID", "Precinct Number (when applicable)"],
-            cols: [
-              "Party ID",
-              "Candidate Name (First/Last/Suffix all in one field)"
-            ],
-            vals: ["Votes for Candidate"]
-          },
-          true
-        )
-      );
-  }
 
   $("html")
     .on("dragover", dragging)
