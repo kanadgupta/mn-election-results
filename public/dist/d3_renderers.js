@@ -101,5 +101,3 @@
   });
 
 }).call(this);
-
-//# sourceMappingURL=d3_renderers.js.map
