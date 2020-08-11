@@ -38,11 +38,14 @@ app.get("/", async (req, res) => {
       if (disposition === "download") res.set("Content-Type", "text/csv");
       else res.set("Content-Type", "text/plain"); // plaintext is the only way to view CSVs in the browser (I think)
       csv(stream, res); // streams CSV to res
-    } else {
+    } else if (type === "json") {
       // default to JSON
       res.set("Content-Disposition", `${disposition};`);
       res.set("Content-Type", "application/json");
       json(stream, res); // streams JSON to res
+    } else {
+      // TODO: add a render of the html web page
+      return res.sendFile(__dirname + "/views/index.html");
     }
   } catch (e) {
     return res.status(400).send({ error: e.message });

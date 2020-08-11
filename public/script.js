@@ -11,7 +11,25 @@ const togglepivot = function() {
   $("#pivot-output").css("display", newVisibility);
 };
 
+function updateURL(url) {
+  if (history.pushState) {
+    const newurl =
+      window.location.protocol +
+      "//" +
+      window.location.host +
+      window.location.pathname +
+      `?url=${encodeURIComponent(url)}`;
+    window.history.pushState({ path: newurl }, "", newurl);
+  }
+}
+
 $(function() {
+  window.onload = () => {
+    let params = new URL(document.location).searchParams;
+    let url = params.get("url");
+    if (url) fetchData(url);
+  };
+
   // listen for the form to be submitted and add a new dream when it is
   dreamsForm.addEventListener("submit", event => {
     // stop our form submission from refreshing the page
@@ -39,24 +57,7 @@ $(function() {
     $(".result").css("display", "none");
     $(".result.loading").css("display", "grid");
 
-    fetch(`/?url=${encodeURIComponent(newDream)}`, {
-      headers: {
-        Accept: "application/json"
-      }
-    })
-      .then(response => {
-        if (!response.ok) {
-          $(".result").css("display", "none");
-          $(".result.error").css("display", "grid");
-          throw new Error("Invalid input");
-        }
-        $(".result").css("display", "none");
-        $(".result.success").css("display", "grid");
-        return response.json();
-      }) // parse the JSON from the server
-      .then(response =>
-        $("#pivot-output").pivotUI(response, { renderers: renderers }, true)
-      );
+    fetchData(newDream);
 
     // reset form
     dreamsForm.reset();
@@ -87,6 +88,26 @@ $(function() {
       .removeClass("greyborder")
       .addClass("whiteborder");
   };
+
+  function fetchData(url) {
+    fetch(`/?url=${encodeURIComponent(url)}`, {
+      headers: { Accept: "application/json" }
+    })
+      .then(response => {
+        if (!response.ok) {
+          $(".result").css("display", "none");
+          $(".result.error").css("display", "grid");
+          throw new Error("Invalid input");
+        }
+        updateURL(url);
+        $(".result").css("display", "none");
+        $(".result.success").css("display", "grid");
+        return response.json();
+      }) // parse the JSON from the server
+      .then(response =>
+        $("#pivot-output").pivotUI(response, { renderers: renderers }, true)
+      );
+  }
 
   $("html")
     .on("dragover", dragging)
