@@ -6,7 +6,10 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A tool and API for handling raw election results from the Minnesota Secretary of State." />
+    <meta
+      name="description"
+      content="A tool and API for handling raw election results from the Minnesota Secretary of State."
+    />
 
     <title>~elections won't save us~</title>
 
@@ -82,12 +85,7 @@
       <form>
         <label title="URL for Election Results Text File">
           Raw Election Results URL:
-          <input
-            name="url"
-            type="text"
-            required
-            placeholder="Your URL Here"
-          />
+          <input name="url" type="text" required placeholder="Your URL Here" />
         </label>
         <button type="submit" id="submit-dream">View Election Data</button>
       </form>
@@ -103,28 +101,23 @@
           <b>Election Results Loaded! 🎉</b>
         </p>
         <p>Now you can do one of the following:</p>
-        <ul>
-          <li>
-            <a class="result view json" target="_blank" noreferrer noopener>View JSON</a> or
-            <a class="result download json" target="_blank" noreferrer noopener
-              >download</a
+        <div>
+          <a class="result view json" target="_blank" noreferrer noopener
+            >View JSON</a
+          >
+          <a class="result download json" target="_blank" noreferrer noopener
+            >Download JSON</a
+          >
+          <a class="result view csv" target="_blank" noreferrer noopener
+            >View CSV</a
+          >
+          <a class="result download csv" target="_blank" noreferrer noopener
+            >Download CSV</a
+          >
+                      <a class="result" onclick="togglepivot()"
+              >View Pivot Table</a
             >
-            View JSON
-          </li>
-          <li>
-            <a class="result view csv" target="_blank" noreferrer noopener>View CSV</a>
-            or
-            <a class="result download csv" target="_blank" noreferrer noopener
-              >Download CSV</a
-            >
-          </li>
-          <li>
-            <a onclick="togglepivot()"
-              >Click to view an interactive pivot table</a
-            >
-            below 👇🏽
-          </li>
-        </ul>
+        </div>
       </div>
 
       <div class="result error">
@@ -185,8 +178,9 @@
                   Complete Election Results"
                 </li>
                 <li>
-                  A bunch of different options to select results for various districts, with a link at the
-                  bottom to "Downloadable Text Results"
+                  A bunch of different options to select results for various
+                  districts, with a link at the bottom to "Downloadable Text
+                  Results"
                 </li>
               </ul>
             </li>
@@ -207,7 +201,8 @@
           <p>The following features are currently supported:</p>
           <ul>
             <li>
-              Download election results as CSV or JSON (with API access via URL query parameters)
+              Download election results as CSV or JSON (with API access via URL
+              query parameters)
             </li>
             <li>
               Pivoting and visualizing raw election results (<a
