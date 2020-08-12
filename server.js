@@ -17,6 +17,7 @@ const contentTypes = {
 // middleware for setting content disposition and type
 app.use("/", (req, res, next) => {
   const { download, type } = req.query;
+  
   req.disposition = "inline";
   if (download && download !== "false" && download !== "0")
     req.disposition = "download";
