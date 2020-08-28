@@ -15,6 +15,7 @@
 - [ ] Add a refresh button that re-fetches data while maintaining pivot table configuration (maybe via localstorage?)
 - [ ] Add some suggested pivot table configurations based on data
 - [ ] Add an option for electoral labels rather than raw IDs
+- [ ] Implement a more browser compatible copy-to-clipboard function
 - [ ] More helpful error messages
 - [ ] Add an option to override column headers?
 - [ ] Maybe create interactive API documentation?
