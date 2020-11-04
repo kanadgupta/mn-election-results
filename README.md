@@ -23,7 +23,7 @@
 
 ## Potential Future Ideas
 
-- [ ] Ability to optinally include precinct metadata
+- [ ] Ability to optionally include precinct metadata
 - [ ] Ability to aggregate precinct level results to combine it with GeoJSON data (and ability to export as KML)
 
 ## Proposed Workflow

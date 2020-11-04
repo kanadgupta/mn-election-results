@@ -1,13 +1,21 @@
 const contentType = require("content-type");
 const express = require("express");
 const app = express();
-const parsed = require("./lib/parse");
-const json = require("./lib/json");
+
+const getCounties = require("./lib/setup/counties");
+const getPrecincts = require("./lib/setup/precincts");
+
 const csv = require("./lib/csv");
+const json = require("./lib/json");
+const parsed = require("./lib/parse");
+const transform = require("./lib/transform");
 
 // make all the files in 'public' available
 // https://expressjs.com/en/starter/static-files.html
 app.use(express.static("public"));
+
+app.set("counties", getCounties());
+app.set("precincts", getPrecincts());
 
 const contentTypes = {
   "text/csv": "csv",
@@ -17,7 +25,7 @@ const contentTypes = {
 // middleware for setting content disposition and type
 app.use("/", (req, res, next) => {
   const { download, type } = req.query;
-  
+
   req.disposition = "inline";
   if (download && download !== "false" && download !== "0")
     req.disposition = "download";
@@ -43,23 +51,25 @@ app.get("/", async (req, res) => {
 
   if (url && req.type) {
     try {
+      // parse CSV into object
       const stream = await parsed(url, res);
+
+      // add precinct and county names
+      const transformedStream = await transform(stream, req);
 
       // This feels a little dirty but I was running into a weird race condition...
       // not sure how to return a proper 400 AND avoid an UnhandledPromiseRejectionWarning
-      stream.on("error", err => {
-        return res.status(400).send({ error: err.message });
-      });
+      stream.on("error", err => res.status(400).send({ error: err.message }));
 
       if (req.type === "csv") {
         if (req.disposition === "download") res.set("Content-Type", "text/csv");
         else res.set("Content-Type", "text/plain"); // plaintext is the only way to view CSVs in the browser (I think)
-        return csv(stream, res); // streams CSV to res
+        return csv(transformedStream, res); // streams CSV to res
       } else if (req.type === "json") {
         // default to JSON
         res.set("Content-Disposition", `${req.disposition};`);
         res.set("Content-Type", "application/json");
-        return json(stream, res); // streams JSON to res
+        return json(transformedStream, res); // streams JSON to res
       }
     } catch (e) {
       return res.status(400).send({ error: e.message });
