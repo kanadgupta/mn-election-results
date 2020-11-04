@@ -48,7 +48,7 @@ app.get("/", async (req, res) => {
       // This feels a little dirty but I was running into a weird race condition...
       // not sure how to return a proper 400 AND avoid an UnhandledPromiseRejectionWarning
       stream.on("error", err => {
-        throw res.status(400).send({ error: err.message });
+        return res.status(400).send({ error: err.message });
       });
 
       if (req.type === "csv") {
