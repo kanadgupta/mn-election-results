@@ -44,7 +44,7 @@ function copyGoogleSheetsFormula() {
 $(function() {
   // Populate sample URL throughout template
   const sampleUrl =
-    "https://electionresultsfiles.sos.state.mn.us/20200811/ushouse.txt";
+    "https://electionresultsfiles.sos.mn.gov/20200811/ushouse.txt";
   $("a.sample").attr("href", sampleUrl);
   $("a.encoded-sample").attr("href", `/?url=${encodeURIComponent(sampleUrl)}`);
 
